@@ -45,12 +45,17 @@ The planned judge worker must run outside the web server with strong isolation, 
 
 Run mvn -B verify from backend. Integration tests use H2 in PostgreSQL compatibility mode; actual PostgreSQL and browser behavior require separate validation. GitHub Actions is configured, but consult the Actions tab for confirmed results.
 
+## Experimental local judge
+
+A separate Docker-based Java evaluator is available in [judge/](judge/README.md). It contains 15 public test cases for three problems, resource limits, verdict comparison and CI smoke tests. It is not connected to the web API and is not approved for hostile submissions. Run it only on a dedicated disposable Linux worker.
+
 ## Roadmap
 
 - [x] Problem catalog, submission API and persistent metadata
 - [x] Interactive responsive frontend
 - [x] Backend test suite and CI configuration
-- [ ] Isolated execution and real verdicts
+- [x] Experimental local execution CLI and verdict generation
+- [ ] Worker/API integration and hardened isolation
 - [ ] Authentication, per-user history, leaderboard
 - [ ] PostgreSQL integration and browser end-to-end tests
 - [ ] Secure deployment
