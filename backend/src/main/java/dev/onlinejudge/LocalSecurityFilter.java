@@ -20,7 +20,7 @@ public class LocalSecurityFilter extends OncePerRequestFilter {
   if(req.getRequestURI().startsWith("/api/"))res.setHeader("Cache-Control","no-store");
   if("POST".equals(req.getMethod())){
    if(req.getContentLengthLong()>100_000){res.sendError(413);return;}
-   if(req.getContentLengthLong()<0){res.sendError(411);return;}
+   if(req.getContentLengthLong()<0 && req.getContentType()!=null && req.getContentType().startsWith("application/json")){res.sendError(411);return;}
    String path=req.getRequestURI().substring(req.getContextPath().length());
    if(path.equals("/api/v2/login")||path.equals("/api/v2/register")){
     String site=req.getHeader("Sec-Fetch-Site");
