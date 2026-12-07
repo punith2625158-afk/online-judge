@@ -78,7 +78,10 @@ def run_case(source, stdin):
         if proc is not None:
             if proc.poll() is None:
                 proc.kill()
-            proc.communicate()
+            for stream in (proc.stdin, proc.stdout, proc.stderr):
+                if stream is not None and not stream.closed:
+                    stream.close()
+            proc.wait()
             try:
                 subprocess.run(["docker","rm","-f",name],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
             except (OSError, subprocess.TimeoutExpired):
