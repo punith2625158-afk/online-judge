@@ -1,7 +1,7 @@
 package dev.onlinejudge;
 import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.http.HttpStatus;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 @RestController
@@ -9,14 +9,17 @@ import org.springframework.web.server.ResponseStatusException;
 public class SubmissionController {
  public record Request(String problemId,String language,String source){}
  public record Submission(UUID id,String problemId,String language,String status){}
- private final Map<UUID,Submission> submissions=new ConcurrentHashMap<>();
+ private final JdbcTemplate db;
+ public SubmissionController(JdbcTemplate db){this.db=db;}
  @PostMapping @ResponseStatus(HttpStatus.ACCEPTED)
  public Submission submit(@RequestBody Request request){
- if(request==null || !Set.of("sum","reverse").contains(Objects.toString(request.problemId(),"")) || !"java".equals(request.language()) || request.source()==null || request.source().isBlank() || request.source().length()>16000) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Invalid submission");
- // Execution intentionally disabled; no source is executed or persisted.
- if(submissions.size()>=1000) throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,"Prototype capacity reached");
- var submission=new Submission(UUID.randomUUID(),request.problemId(),request.language(),"NOT_EVALUATED");
- submissions.put(submission.id(),submission); return submission;
+ if(request==null || !Set.of("sum","reverse","palindrome").contains(Objects.toString(request.problemId(),"")) || !"java".equals(request.language()) || request.source()==null || request.source().isBlank() || request.source().length()>16000) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Invalid submission");
+ var s=new Submission(UUID.randomUUID(),request.problemId(),request.language(),"NOT_EVALUATED");
+ // No untrusted source execution. Store metadata only until a secure runner exists.
+ db.update("INSERT INTO submissions(id,problem_id,language,status) VALUES (?,?,?,?)",s.id(),s.problemId(),s.language(),s.status());
+ return s;
  }
- @GetMapping("/{id}") public Submission get(@PathVariable UUID id){var s=submissions.get(id);if(s==null)throw new ResponseStatusException(HttpStatus.NOT_FOUND);return s;}
+ @GetMapping("/{id}") public Submission get(@PathVariable UUID id){
+ return db.query("SELECT id,problem_id,language,status FROM submissions WHERE id=?",(r,n)->new Submission(r.getObject("id",UUID.class),r.getString("problem_id"),r.getString("language"),r.getString("status")),id).stream().findFirst().orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));
+ }
 }
