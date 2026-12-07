@@ -1,0 +1,21 @@
+const {test,expect}=require('@playwright/test');
+test('interactive coding workspace',async({page})=>{
+ await page.goto('http://127.0.0.1:8080');
+ await expect(page.locator('#title')).toHaveText('Sum of two integers');
+ await page.locator('#search').fill('palindrome');
+ await expect(page.locator('#catalog button')).toHaveCount(1);
+ await page.locator('#catalog button').click();
+ await expect(page.locator('#title')).toHaveText('Palindrome');
+ await page.locator('#theme').click();
+ await expect(page.locator('body')).toHaveClass('light');
+ await page.locator('#account').click();
+ await page.locator('#username').fill('browser_user');
+ await page.locator('#password').fill('browser-test-password');
+ await page.getByRole('button',{name:'Create account'}).click();
+ await expect(page.locator('#account')).toContainText('browser_user');
+ await page.locator('#code').fill('public class Main {public static void main(String[] args){System.out.println("NO");}}');
+ await page.locator('#submit').click();
+ await expect(page.locator('#result')).toContainText('WRONG ANSWER',{timeout:90000});
+ await page.locator('#account').click();
+ await expect(page.locator('#submit')).toBeDisabled();
+});
