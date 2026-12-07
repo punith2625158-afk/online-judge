@@ -16,3 +16,17 @@ jobs:
           java-version: '21'
           cache: maven
       - run: mvn -B verify
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s judge -v
+      - run: docker build -t online-judge-runner:local judge
+      - name: Verify sample and incorrect solution
+        run: |
+          python3 judge/evaluate.py sum judge/samples/Main.java | python3 -c 'import json,sys; assert json.load(sys.stdin)=={"verdict":"ACCEPTED","passed":5,"total":5}'
+          printf 'public class Main {public static void main(String[] args){System.out.println(0);}}' > /tmp/Main.java
+          python3 judge/evaluate.py sum /tmp/Main.java | python3 -c 'import json,sys; assert json.load(sys.stdin)["verdict"]=="WRONG_ANSWER"'
+          printf 'invalid Java' > /tmp/Main.java
+          python3 judge/evaluate.py sum /tmp/Main.java | python3 -c 'import json,sys; assert json.load(sys.stdin)["verdict"]=="COMPILE_ERROR"'
