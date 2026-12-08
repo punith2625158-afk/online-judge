@@ -1,8 +1,19 @@
 import unittest
 import urllib.error
-from worker import validate_base, deliver
+from worker import validate_base, deliver, sandbox_config
 
 class WorkerTests(unittest.TestCase):
+    def test_public_requires_pinned_image(self):
+        with self.assertRaises(ValueError):
+            sandbox_config(True,"online-judge-runner:local")
+    def test_public_runtime_missing_fails_closed(self):
+        with self.assertRaises(ValueError):
+            sandbox_config(True,"sha256:"+"a"*64,lambda *a,**kw:b'{"runc":{}}')
+    def test_public_runtime_and_image(self):
+        image="sha256:"+"a"*64
+        responses=iter([b'{"runsc":{}}',image.encode()])
+        self.assertEqual(sandbox_config(True,image,lambda *a,**kw:next(responses)),"runsc")
+        self.assertEqual(sandbox_config(False,"local"),"runc")
     def test_urls(self):
         self.assertEqual(validate_base("http://127.0.0.1:8080"),"http://127.0.0.1:8080/api/v2/worker")
         self.assertEqual(validate_base("https://example.org/"),"https://example.org/api/v2/worker")
