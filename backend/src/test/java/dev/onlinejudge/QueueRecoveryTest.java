@@ -5,17 +5,17 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 @SpringBootTest(properties={"judge.execution.enabled=true","judge.worker.key=local-ci-worker-key-at-least-32-characters"}) @AutoConfigureMockMvc
 class QueueRecoveryTest {
- @Autowired MockMvc mvc; @Autowired ObjectMapper json; @Autowired JdbcTemplate db;
+ @Autowired MockMvc mvc; @Autowired JsonMapper json; @Autowired JdbcTemplate db;
  private static final String KEY="Bearer local-ci-worker-key-at-least-32-characters";
  @Test void expiredClaimsAreReassignedThenExhausted() throws Exception {
   String user="u"+UUID.randomUUID().toString().replace("-","").substring(0,12);
