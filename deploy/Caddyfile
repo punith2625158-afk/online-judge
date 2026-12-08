@@ -1,0 +1,24 @@
+{$JUDGE_PUBLIC_HOST} {
+    @blocked path /api/v2/worker /api/v2/worker/* /actuator /actuator/*
+    respond @blocked 404
+    request_body {
+        max_size 100KB
+    }
+    reverse_proxy api:8080
+}
+{$JUDGE_WORKER_HOST} {
+    @allowed {
+        remote_ip {$JUDGE_WORKER_CIDR}
+        path /api/v2/worker/*
+        method POST
+    }
+    handle @allowed {
+        request_body {
+            max_size 100KB
+        }
+        reverse_proxy api:8080
+    }
+    handle {
+        respond 404
+    }
+}
