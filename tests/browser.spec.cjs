@@ -81,3 +81,28 @@ test('catalog filters, review progress and editor metrics on mobile',async({page
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
  expect(errors).toEqual([]);
 });
+
+test('Java editor preserves indentation and caret on Enter',async({page})=>{
+ await page.goto('http://127.0.0.1:8080');
+ const editor=page.locator('#code');
+ await expect(editor).toBeEnabled();
+ async function edit(value,offset,key,expected,caret){
+  await editor.fill(value);
+  await editor.evaluate((e,n)=>{e.focus();e.setSelectionRange(n,n);},offset);
+  await editor.press(key);
+  await expect(editor).toHaveValue(expected);
+  expect(await editor.evaluate(e=>e.selectionStart)).toBe(caret);
+ }
+ await edit('    int x = 1;',14,'Enter','    int x = 1;\n    ',19);
+ await edit('    if (true) {',15,'Enter','    if (true) {\n        ',24);
+ await edit('    if (true) {}',15,'Enter','    if (true) {\n        \n    }',24);
+ await edit('    // {',8,'Enter','    // {\n    ',13);
+ await edit('    String s = "{";',19,'Enter','    String s = "{";\n    ',24);
+ await edit('class Main {\n    ',17,'}','class Main {\n}',14);
+ await edit('        ',8,'Backspace','    ',4);
+ await edit('        x',8,'Shift+Tab','    x',4);
+ await edit('x',1,'Tab','x    ',5);
+ await expect(page.locator('#cursor')).toHaveText('Ln 1, Col 6');
+ await editor.press('Escape');
+ await expect(page.locator('#download')).toBeFocused();
+});
