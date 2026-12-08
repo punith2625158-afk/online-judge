@@ -6,13 +6,16 @@ A local-first coding practice application with a responsive Java editor, Spring 
 
 ## Features
 
-- Searchable problem catalog; three problems and fifteen public fixtures.
-- Interactive responsive workspace, theme toggle, editor drafts and keyboard submission.
+- Searchable problem catalog with topics, difficulty filters and hints; twelve problems and sixty public fixtures.
+- Interactive responsive workspace, line numbers, cursor metrics, tab indentation, theme toggle, editor drafts and Java file export.
 - Account registration and sign-in, salted PBKDF2 password hashes, session cookies and CSRF token.
 - Persistent job queue, lease-based claims and bounded retries.
 - Per-account submission history, live verdict polling and distinct-problem leaderboard.
 - Separate Python worker and constrained Docker runner; Java compilation, time and output limits.
 - Unit tests, worker smoke tests, PostgreSQL/HTTP integration and Chromium test configuration.
+
+- Guest reference-output calculator using fixed algorithms, not user-code execution.
+- Self-tracked reviewed problems stored on the current browser; not verified solves.
 
 ## Architecture
 
