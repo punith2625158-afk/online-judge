@@ -1,17 +1,17 @@
 package dev.onlinejudge;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.mock.web.MockHttpSession;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import java.util.UUID;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 @SpringBootTest(properties={"judge.execution.enabled=true","judge.worker.key=local-ci-worker-key-at-least-32-characters"}) @AutoConfigureMockMvc
 class SecurityRegressionTest {
- @Autowired MockMvc mvc; @Autowired ObjectMapper json;
+ @Autowired MockMvc mvc; @Autowired JsonMapper json;
  @Test void headersAndCrossSiteRegistration() throws Exception {
   mvc.perform(get("/api/problems")).andExpect(status().isOk()).andExpect(header().string("X-Frame-Options","DENY")).andExpect(header().string("Cache-Control","no-store"));
   mvc.perform(post("/api/v2/register").header("Sec-Fetch-Site","cross-site").contentType("application/json").content("{}")).andExpect(status().isForbidden());
