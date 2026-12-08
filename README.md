@@ -42,6 +42,10 @@ On Windows set environment variables using PowerShell's $env:NAME syntax. The wo
 
 Check Actions for actual results; a configured test is not a passed test.
 
+## Public release candidate
+
+See [deployment and release gate](deploy/README.md). Public mode requires HTTPS, secure cookies, explicit release approval and a separately provisioned gVisor worker. The worker pins the image by immutable local ID and refuses to claim work if runsc or its Java smoke test fails. Public execution is disabled by default. No internet deployment or independent security approval is claimed.
+
 ## Limitations
 
-This is a local portfolio MVP, not a public multi-tenant service. Docker isolation is not sufficient assurance against hostile code. Session and admission limits assume a single API instance. Test fixtures are public. The UI uses native JavaScript/CSS rather than React. No production deployment, independent penetration test, distributed rate limiting, formal verification, or full dependency vulnerability assessment is claimed. See [security review](docs/security-review.md).
+The tested local MVP and the gated public release candidate are not a verified public multi-tenant service. Docker isolation is not sufficient assurance against hostile code. Session and admission limits assume a single API instance. Test fixtures are public. The UI uses native JavaScript/CSS rather than React. No production deployment, independent penetration test, distributed rate limiting, formal verification, or full dependency vulnerability assessment is claimed. See [security review](docs/security-review.md).
