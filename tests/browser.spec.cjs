@@ -106,3 +106,47 @@ test('Java editor preserves indentation and caret on Enter',async({page})=>{
  await editor.press('Escape');
  await expect(page.locator('#download')).toBeFocused();
 });
+
+test('Java editor completes pairs, snippets and block shortcuts',async({page})=>{
+ await page.goto('http://127.0.0.1:8080');
+ const editor=page.locator('#code');
+ await expect(editor).toBeEnabled();
+ async function position(text,start,end=start){
+  await editor.fill(text);
+  await editor.evaluate((e,p)=>{e.focus();e.setSelectionRange(p[0],p[1]);},[start,end]);
+ }
+ await position('',0);
+ await editor.press('{');
+ await expect(editor).toHaveValue('{}');
+ expect(await editor.evaluate(e=>e.selectionStart)).toBe(1);
+ await editor.press('Enter');
+ await expect(editor).toHaveValue('{\n    \n}');
+ expect(await editor.evaluate(e=>e.selectionStart)).toBe(6);
+ await position('()',1);
+ await editor.press(')');
+ await expect(editor).toHaveValue('()');
+ expect(await editor.evaluate(e=>e.selectionStart)).toBe(2);
+ await position('()',1);
+ await editor.press('Backspace');
+ await expect(editor).toHaveValue('');
+ await position('a\nb',0,3);
+ await editor.press('Tab');
+ await expect(editor).toHaveValue('    a\n    b');
+ await editor.press('Shift+Tab');
+ await expect(editor).toHaveValue('a\nb');
+ await editor.press('Control+/');
+ await expect(editor).toHaveValue('// a\n// b');
+ await editor.press('Control+/');
+ await expect(editor).toHaveValue('a\nb');
+ await position('    sout',8);
+ await editor.press('Control+Space');
+ await expect(page.locator('#suggestionBox')).toBeVisible();
+ await expect(page.getByRole('option',{name:/sout Print a value/})).toBeVisible();
+ await editor.press('Enter');
+ await expect(editor).toHaveValue('    System.out.println();');
+ expect(await editor.evaluate(e=>e.selectionStart)).toBe(23);
+ await expect(page.locator('#suggestionBox')).toBeHidden();
+ await position('// sout',7);
+ await editor.press('Control+Space');
+ await expect(page.locator('#suggestionBox')).toBeHidden();
+});
