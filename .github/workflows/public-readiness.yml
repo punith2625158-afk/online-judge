@@ -2,7 +2,7 @@ name: Public readiness
 on:
   push:
     branches: [main]
-    paths: ['judge/**', 'deploy/**', 'backend/**', '.github/workflows/public-readiness.yml']
+    paths: ['judge/**', 'deploy/**', 'backend/**', 'tests/runsc_smoke.py', '.github/workflows/public-readiness.yml']
   workflow_dispatch:
 permissions:
   contents: read
