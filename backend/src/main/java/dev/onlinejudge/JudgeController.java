@@ -20,6 +20,7 @@ public class JudgeController {
  private final boolean enabled;
  private final String key;
  private final boolean publicMode;
+ private final java.util.concurrent.atomic.AtomicLong lastWorkerContact=new java.util.concurrent.atomic.AtomicLong(Long.MIN_VALUE);
  private final SecureRandom random=new SecureRandom();
  private static final Set<String> PROBLEMS=Set.of("sum","reverse","palindrome");
  private static final int MAX_USER_HISTORY=1000, MAX_TOTAL_HISTORY=10000;
@@ -51,7 +52,7 @@ public class JudgeController {
  @PostMapping(value="/jobs",consumes="application/json") @ResponseStatus(HttpStatus.ACCEPTED)
  public synchronized Job submit(@RequestBody Submit body,HttpServletRequest r){
   String u=user(r,true);if(body==null||!PROBLEMS.contains(Objects.toString(body.problemId(),""))||body.source()==null||body.source().isBlank()||body.source().length()>16000||body.source().indexOf(0)>=0||!StandardCharsets.UTF_8.newEncoder().canEncode(body.source()))throw err(HttpStatus.BAD_REQUEST);
-  if(!enabled)throw err(HttpStatus.SERVICE_UNAVAILABLE);
+  if(!enabled||(publicMode&&!workerAvailable()))throw err(HttpStatus.SERVICE_UNAVAILABLE);
   expireExhausted(Timestamp.from(Instant.now()));
   if(publicMode&&db.queryForObject("SELECT COUNT(*) FROM judge_jobs WHERE username=? AND created_at>=?",Integer.class,u,Timestamp.from(Instant.now().minusSeconds(86400)))>=50)throw err(HttpStatus.TOO_MANY_REQUESTS);
   if(db.queryForObject("SELECT COUNT(*) FROM judge_jobs WHERE username=?",Integer.class,u)>=MAX_USER_HISTORY||db.queryForObject("SELECT COUNT(*) FROM judge_jobs",Integer.class)>=MAX_TOTAL_HISTORY)throw err(HttpStatus.TOO_MANY_REQUESTS);
@@ -62,13 +63,17 @@ public class JudgeController {
  @GetMapping("/jobs") public List<Job> jobs(HttpServletRequest r){return db.query("SELECT id,problem_id,status,passed,total FROM judge_jobs WHERE username=? ORDER BY created_at DESC,id DESC LIMIT 50",this::row,user(r,false));}
  @GetMapping("/jobs/{id}") public Job job(@PathVariable UUID id,HttpServletRequest r){return db.query("SELECT id,problem_id,status,passed,total FROM judge_jobs WHERE id=? AND username=?",this::row,id,user(r,false)).stream().findFirst().orElseThrow(()->err(HttpStatus.NOT_FOUND));}
  @GetMapping("/leaderboard") public List<Score> scores(HttpServletRequest r){user(r,false);return db.query("SELECT username,COUNT(DISTINCT problem_id) AS solved FROM judge_jobs WHERE status='ACCEPTED' GROUP BY username ORDER BY solved DESC,username LIMIT 50",(rs,n)->new Score(rs.getString(1),rs.getInt(2)));}
+ private boolean workerAvailable(){
+  long last=lastWorkerContact.get();
+  return last!=Long.MIN_VALUE && System.nanoTime()-last<300_000_000_000L;
+ }
  private void worker(HttpServletRequest r){if(!enabled||!eq("Bearer "+key,r.getHeader("Authorization"))||(publicMode&&!"runsc".equals(r.getHeader("X-Judge-Runtime"))))throw err(HttpStatus.UNAUTHORIZED);}
  private void expireExhausted(Timestamp now){
   db.update("UPDATE judge_jobs SET status='JUDGE_ERROR',source=NULL,claim_token=NULL,lease_until=NULL WHERE status='QUEUED' AND created_at<?",Timestamp.from(now.toInstant().minusSeconds(900)));
   db.update("UPDATE judge_jobs SET status='JUDGE_ERROR',source=NULL,claim_token=NULL,lease_until=NULL WHERE status='RUNNING' AND lease_until<? AND attempts>=3",now);
  }
  @PostMapping("/worker/claim") public synchronized ResponseEntity<Claim> claim(HttpServletRequest r){
-  worker(r);Timestamp now=Timestamp.from(Instant.now());
+  worker(r);lastWorkerContact.set(System.nanoTime());Timestamp now=Timestamp.from(Instant.now());
   expireExhausted(now);
   var ids=db.query("SELECT id FROM judge_jobs WHERE status='QUEUED' OR (status='RUNNING' AND lease_until<? AND attempts<3) ORDER BY created_at,id LIMIT 1",(rs,n)->rs.getObject(1,UUID.class),now);
   if(ids.isEmpty())return ResponseEntity.noContent().build();UUID id=ids.getFirst(),token=UUID.randomUUID();
@@ -79,5 +84,6 @@ public class JudgeController {
  public void result(@PathVariable UUID id,@RequestBody Result res,HttpServletRequest r){
   worker(r);if(res==null||res.claimToken()==null||!VERDICTS.contains(Objects.toString(res.verdict(),""))||res.total()!=5||res.passed()<0||res.passed()>5||("ACCEPTED".equals(res.verdict())!=(res.passed()==5)))throw err(HttpStatus.BAD_REQUEST);
   if(db.update("UPDATE judge_jobs SET status=?,passed=?,total=?,source=NULL,claim_token=NULL,lease_until=NULL WHERE id=? AND status='RUNNING' AND claim_token=? AND lease_until>=?",res.verdict(),res.passed(),res.total(),id,res.claimToken(),Timestamp.from(Instant.now()))!=1)throw err(HttpStatus.CONFLICT);
+  lastWorkerContact.set(System.nanoTime());
  }
 }
