@@ -25,7 +25,8 @@
   return {code:out,mode};
  }
  function plan(value,start,end,key,shift=false){
-  const lineStart=value.lastIndexOf("\n",start-1)+1;
+  if(!["Enter","Tab","Backspace","}"].includes(key))return null;
+  const lineStart=value.slice(0,start).lastIndexOf("\n")+1;
   const left=value.slice(lineStart,start), right=value.slice(end);
   const base=(left.match(/^[\t ]*/)||[""])[0];
   const prefix=codePrefix(value.slice(0,start));
@@ -60,7 +61,7 @@
     else if(c==="{"){if(depth===0){match=i;break;}depth--;}
    }
    if(match>=0){
-    const target=(value.slice(value.lastIndexOf("\n",match-1)+1,match).match(/^[\t ]*/)||[""])[0];
+    const target=(value.slice(value.slice(0,match).lastIndexOf("\n")+1,match).match(/^[\t ]*/)||[""])[0];
     if(base.length>target.length)return change(lineStart,end,target+"}");
    }
   }
