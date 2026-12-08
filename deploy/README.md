@@ -21,6 +21,18 @@ This reference deployment is gated, not an approved production service. Never tu
 6. Build the runner from a reviewed commit: docker build -t online-judge-runner:local judge. Obtain the local immutable image ID via docker image inspect --format '{{.Id}}' online-judge-runner:local. Verify image provenance and scan it. Run python3 tests/runsc_smoke.py on the target worker VM.
 7. Store JUDGE_PUBLIC_MODE=true, JUDGE_RUNNER_IMAGE=<reviewed image ID>, JUDGE_API=https://<worker hostname>, and a random 64-hex-character JUDGE_WORKER_KEY in a protected worker environment. Use a supervised service under a dedicated account; no secret or Docker socket is mounted into the sandbox.
 
+## Hardened replacement candidate (not yet approved)
+
+The upgraded Spring Boot API and execution runner passed image scan 47996623884. The Alpine database still had findings in its bundled gosu executable; the Caddy candidate still had two HIGH Go dependency findings (including one without a reported fix). The replacement candidate in compose.hardened.yaml uses the Alpine su-exec package instead of gosu and an NGINX gateway instead of Caddy. It requires externally managed certificates. Do not migrate until [candidate CI](https://github.com/punith2625158-afk/online-judge/actions/workflows/hardened-candidates.yml) passes and target-host review is complete.
+
+Provide a protected JUDGE_CERT_DIRECTORY containing public/fullchain.pem, public/privkey.pem, worker/fullchain.pem and worker/privkey.pem. These must be valid certificates for the distinct hostnames, managed and renewed by the operator; never commit keys. Keep execution disabled and use:
+    
+    docker compose --env-file deploy/.env -f deploy/compose.public.yaml -f deploy/compose.hardened.yaml up -d --build
+
+Use a fresh volume and logical dump/restore for changes of database OS family. The override requires a recent Docker Compose supporting !override. NGINX candidate tests check actual TLS routing, worker denial, same-origin requests, secure cookies and database writes, and scan the exact built replacement image types. Production cert renewal, secret rotation and image digest pinning still require operator verification.
+
+Public mode now refuses new jobs until a runtime-compatible authenticated worker has contacted the API within the preceding five minutes. This is an availability signal, not cryptographic attestation. Local mode refuses non-loopback binding. API request threads, connection pool and shutdown time are bounded.
+
 ## Release gate (must be reviewed before enabling)
 
 - [ ] Latest backend, browser, gVisor and deployment validation CI green.
