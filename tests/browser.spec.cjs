@@ -37,3 +37,27 @@ test('blocks auth actions until initial session resolves',async({page})=>{
  await page.locator('#account').click();
  await expect(page.locator('#password')).toHaveValue('');
 });
+
+test('reference output and draft preservation in a guest workspace',async({page})=>{
+ await page.goto('http://127.0.0.1:8080');
+ await expect(page.locator('#title')).toHaveText('Sum of two integers');
+ await page.locator('#customInput').fill('2147483647 2147483647');
+ await page.locator('#referenceRun').click();
+ await expect(page.locator('#referenceOutput')).toHaveText('4294967294');
+ await page.locator('#customInput').fill('not a number');
+ await page.locator('#referenceRun').click();
+ await expect(page.locator('#referenceOutput')).toContainText('Check the input format');
+ await page.locator('#code').fill('// guest draft');
+ await page.locator('#search').fill('reverse');
+ await page.locator('#catalog button').click();
+ await page.locator('#search').fill('sum');
+ await page.locator('#catalog button').click();
+ await expect(page.locator('#code')).toHaveValue('// guest draft');
+ await expect(page.locator('#submit')).toBeDisabled();
+ await page.locator('#account').click();
+ await page.locator('#username').fill('draft_test_user');
+ await page.locator('#password').fill('ci-test-password-123');
+ await page.getByRole('button',{name:'Create account'}).click();
+ await expect(page.locator('#account')).toContainText('draft_test_user');
+ await expect(page.locator('#code')).toHaveValue('// guest draft');
+});
