@@ -31,6 +31,15 @@ jobs:
           printf 'invalid Java' > /tmp/Main.java
           python3 judge/evaluate.py sum /tmp/Main.java | python3 -c 'import json,sys; assert json.load(sys.stdin)["verdict"]=="COMPILE_ERROR"'
 
+      - name: Verify resource and runtime verdicts
+        run: |
+          printf 'public class Main {public static void main(String[] args){throw new RuntimeException();}}' > /tmp/Main.java
+          python3 judge/evaluate.py sum /tmp/Main.java | python3 -c 'import json,sys; assert json.load(sys.stdin)["verdict"]=="RUNTIME_ERROR"'
+          printf 'public class Main {public static void main(String[] args){while(true){}}}' > /tmp/Main.java
+          python3 judge/evaluate.py sum /tmp/Main.java | python3 -c 'import json,sys; assert json.load(sys.stdin)["verdict"]=="TIME_LIMIT_EXCEEDED"'
+          printf 'public class Main {public static void main(String[] args){System.out.print("x".repeat(100000));}}' > /tmp/Main.java
+          python3 judge/evaluate.py sum /tmp/Main.java | python3 -c 'import json,sys; assert json.load(sys.stdin)["verdict"]=="OUTPUT_LIMIT_EXCEEDED"'
+
   integration:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
