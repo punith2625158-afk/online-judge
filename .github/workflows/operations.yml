@@ -1,0 +1,54 @@
+name: Operations readiness
+on:
+  push:
+    branches: [main]
+    paths: ['backend/**', 'tests/admission_load.py', '.github/workflows/operations.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  admission-and-recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: judge
+          POSTGRES_USER: judge
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U judge -d judge" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      JUDGE_DB_PASSWORD: ci-only-password
+      JUDGE_EXECUTION_ENABLED: 'true'
+      JUDGE_WORKER_KEY: local-ci-worker-key-at-least-32-characters
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: mvn -B -f backend/pom.xml package -DskipTests
+      - name: Start isolated API without worker
+        run: |
+          java -jar backend/target/online-judge-0.2.0.jar >/tmp/operations-api.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8080/actuator/health; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8080/actuator/health
+      - run: python3 tests/admission_load.py
+      - name: Restore database dump to a fresh database
+        env:
+          DB_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker exec "$DB_CONTAINER" pg_dump -U judge -Fc judge > /tmp/judge-backup.dump
+          docker exec "$DB_CONTAINER" createdb -U judge judge_restore
+          docker exec -i "$DB_CONTAINER" pg_restore --exit-on-error -U judge -d judge_restore < /tmp/judge-backup.dump
+          test "$(docker exec "$DB_CONTAINER" psql -U judge -d judge_restore -Atc 'SELECT COUNT(*) FROM judge_users')" = 10
+          test "$(docker exec "$DB_CONTAINER" psql -U judge -d judge_restore -Atc 'SELECT COUNT(*) FROM judge_jobs')" = 50
+          echo "Restored 10 accounts and 50 queued jobs successfully"
+      - if: failure()
+        run: cat /tmp/operations-api.log || true
