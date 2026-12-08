@@ -1,0 +1,17 @@
+# Apply with compose.public.yaml; use only after candidate checks and operator review.
+services:
+  db:
+    image: judge-db:reviewed
+    build: ./database
+    restart: unless-stopped
+  api:
+    restart: unless-stopped
+    stop_grace_period: 30s
+  gateway:
+    build: ./nginx
+    restart: unless-stopped
+    volumes: !override
+      - ${JUDGE_CERT_DIRECTORY:?Set certificate directory}:/certs:ro
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    pids_limit: 128
