@@ -16,16 +16,16 @@ jobs:
         include:
           - name: api
             image: judge-api:ci
-            build: docker build -t judge-api:ci backend
+            build: docker build --pull -t judge-api:ci backend
           - name: runner
             image: judge-runner:ci
             build: docker build -t judge-runner:ci judge
           - name: database
-            image: postgres:16
-            build: docker pull postgres:16
+            image: postgres:16-alpine
+            build: docker pull postgres:16-alpine
           - name: gateway
-            image: caddy:2
-            build: docker pull caddy:2
+            image: judge-gateway:ci
+            build: docker build --pull -t judge-gateway:ci deploy/gateway
     steps:
       - uses: actions/checkout@v4
       - run: ${{ matrix.build }}
