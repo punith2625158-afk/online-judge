@@ -1,0 +1,40 @@
+name: Container image audit
+on:
+  push:
+    branches: [main]
+    paths: ['backend/**', 'judge/**', 'deploy/**', '.github/workflows/image-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: api
+            image: judge-api:ci
+            build: docker build -t judge-api:ci backend
+          - name: runner
+            image: judge-runner:ci
+            build: docker build -t judge-runner:ci judge
+          - name: database
+            image: postgres:16
+            build: docker pull postgres:16
+          - name: gateway
+            image: caddy:2
+            build: docker pull caddy:2
+    steps:
+      - uses: actions/checkout@v4
+      - run: ${{ matrix.build }}
+      - uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: image
+          image-ref: ${{ matrix.image }}
+          format: table
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+          ignore-unfixed: false
+          vuln-type: os,library
