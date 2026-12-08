@@ -81,14 +81,17 @@ def run_case(source, stdin):
             for stream in (proc.stdin, proc.stdout, proc.stderr):
                 if stream is not None and not stream.closed:
                     stream.close()
-            proc.wait()
+            try:
+                proc.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                pass
             try:
                 subprocess.run(["docker","rm","-f",name],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
             except (OSError, subprocess.TimeoutExpired):
                 pass
 
 def evaluate(problem, source, runner=run_case):
-    if problem not in CASES or not isinstance(source,str) or not source.strip() or len(source)>16000:
+    if problem not in CASES or not isinstance(source,str) or not source.strip() or len(source)>16000 or "\x00" in source:
         raise ValueError("Invalid problem or source")
     cases = CASES[problem]
     passed = 0
@@ -98,7 +101,7 @@ def evaluate(problem, source, runner=run_case):
         if verdict != "OK":
             break
         # Preserve interior spaces; allow only terminal line ending differences.
-        if actual.rstrip("\r\n") != expected:
+        if actual.removesuffix("\n").removesuffix("\r") != expected:
             verdict = "WRONG_ANSWER"
             break
         passed += 1
