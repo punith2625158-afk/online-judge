@@ -1,0 +1,57 @@
+# Reference single-host control plane. Worker must be a separate VM.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: judge
+      POSTGRES_USER: judge
+      POSTGRES_PASSWORD: ${JUDGE_DB_PASSWORD:?Set database password}
+    volumes: [db-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U judge -d judge"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks: [private]
+  api:
+    build: ../backend
+    environment:
+      JUDGE_BIND: 0.0.0.0
+      JUDGE_DB_URL: jdbc:postgresql://db:5432/judge
+      JUDGE_DB_PASSWORD: ${JUDGE_DB_PASSWORD:?Set database password}
+      JUDGE_PUBLIC_MODE: 'true'
+      JUDGE_PUBLIC_ORIGIN: https://${JUDGE_PUBLIC_HOST:?Set public hostname}
+      JUDGE_SECURE_COOKIE: 'true'
+      JUDGE_EXECUTION_ENABLED: ${JUDGE_EXECUTION_ENABLED:-false}
+      JUDGE_PUBLIC_RELEASE_APPROVED: ${JUDGE_PUBLIC_RELEASE_APPROVED:-false}
+      JUDGE_WORKER_KEY: ${JUDGE_WORKER_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp:size=64m]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 768m
+    pids_limit: 256
+    networks: [private]
+  gateway:
+    image: caddy:2
+    environment:
+      JUDGE_PUBLIC_HOST: ${JUDGE_PUBLIC_HOST:?Set public hostname}
+      JUDGE_WORKER_HOST: ${JUDGE_WORKER_HOST:?Set distinct worker hostname}
+      JUDGE_WORKER_CIDR: ${JUDGE_WORKER_CIDR:?Set worker source IP or CIDR}
+    ports: ["80:80","443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [private,edge]
+networks:
+  private:
+    internal: true
+  edge:
+volumes:
+  db-data:
+  caddy-data:
+  caddy-config:
