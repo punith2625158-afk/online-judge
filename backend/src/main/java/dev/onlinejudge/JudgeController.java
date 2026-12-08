@@ -21,6 +21,7 @@ public class JudgeController {
  private final String key;
  private final SecureRandom random=new SecureRandom();
  private static final Set<String> PROBLEMS=Set.of("sum","reverse","palindrome");
+ private static final int MAX_USER_HISTORY=1000, MAX_TOTAL_HISTORY=10000;
  private static final Set<String> VERDICTS=Set.of("ACCEPTED","WRONG_ANSWER","COMPILE_ERROR","RUNTIME_ERROR","TIME_LIMIT_EXCEEDED","OUTPUT_LIMIT_EXCEEDED","JUDGE_ERROR");
  public JudgeController(JdbcTemplate db,@Value("${judge.execution.enabled:false}") boolean enabled,@Value("${judge.worker.key:}") String key){this.db=db;this.enabled=enabled;this.key=key;if(enabled&&key.length()<32)throw new IllegalStateException("Worker key too short");}
  public record Credentials(String username,String password){}
@@ -48,23 +49,28 @@ public class JudgeController {
  @PostMapping("/logout") @ResponseStatus(HttpStatus.NO_CONTENT) public void logout(HttpServletRequest r){user(r,true);r.getSession(false).invalidate();}
  @PostMapping(value="/jobs",consumes="application/json") @ResponseStatus(HttpStatus.ACCEPTED)
  public synchronized Job submit(@RequestBody Submit body,HttpServletRequest r){
-  String u=user(r,true);if(body==null||!PROBLEMS.contains(Objects.toString(body.problemId(),""))||body.source()==null||body.source().isBlank()||body.source().length()>16000)throw err(HttpStatus.BAD_REQUEST);
+  String u=user(r,true);if(body==null||!PROBLEMS.contains(Objects.toString(body.problemId(),""))||body.source()==null||body.source().isBlank()||body.source().length()>16000||body.source().indexOf(0)>=0||!StandardCharsets.UTF_8.newEncoder().canEncode(body.source()))throw err(HttpStatus.BAD_REQUEST);
   if(!enabled)throw err(HttpStatus.SERVICE_UNAVAILABLE);
+  expireExhausted(Timestamp.from(Instant.now()));
+  if(db.queryForObject("SELECT COUNT(*) FROM judge_jobs WHERE username=?",Integer.class,u)>=MAX_USER_HISTORY||db.queryForObject("SELECT COUNT(*) FROM judge_jobs",Integer.class)>=MAX_TOTAL_HISTORY)throw err(HttpStatus.TOO_MANY_REQUESTS);
   if(db.queryForObject("SELECT COUNT(*) FROM judge_jobs WHERE username=? AND status IN ('QUEUED','RUNNING')",Integer.class,u)>=5||db.queryForObject("SELECT COUNT(*) FROM judge_jobs WHERE status IN ('QUEUED','RUNNING')",Integer.class)>=100)throw err(HttpStatus.TOO_MANY_REQUESTS);
   UUID id=UUID.randomUUID();db.update("INSERT INTO judge_jobs(id,username,problem_id,source,status) VALUES(?,?,?,?,?)",id,u,body.problemId(),body.source(),"QUEUED");return new Job(id,body.problemId(),"QUEUED",0,5);
  }
  private Job row(java.sql.ResultSet rs,int n)throws java.sql.SQLException{return new Job(rs.getObject("id",UUID.class),rs.getString("problem_id"),rs.getString("status"),rs.getInt("passed"),rs.getInt("total"));}
- @GetMapping("/jobs") public List<Job> jobs(HttpServletRequest r){return db.query("SELECT * FROM judge_jobs WHERE username=? ORDER BY created_at DESC LIMIT 50",this::row,user(r,false));}
- @GetMapping("/jobs/{id}") public Job job(@PathVariable UUID id,HttpServletRequest r){return db.query("SELECT * FROM judge_jobs WHERE id=? AND username=?",this::row,id,user(r,false)).stream().findFirst().orElseThrow(()->err(HttpStatus.NOT_FOUND));}
+ @GetMapping("/jobs") public List<Job> jobs(HttpServletRequest r){return db.query("SELECT id,problem_id,status,passed,total FROM judge_jobs WHERE username=? ORDER BY created_at DESC,id DESC LIMIT 50",this::row,user(r,false));}
+ @GetMapping("/jobs/{id}") public Job job(@PathVariable UUID id,HttpServletRequest r){return db.query("SELECT id,problem_id,status,passed,total FROM judge_jobs WHERE id=? AND username=?",this::row,id,user(r,false)).stream().findFirst().orElseThrow(()->err(HttpStatus.NOT_FOUND));}
  @GetMapping("/leaderboard") public List<Score> scores(HttpServletRequest r){user(r,false);return db.query("SELECT username,COUNT(DISTINCT problem_id) AS solved FROM judge_jobs WHERE status='ACCEPTED' GROUP BY username ORDER BY solved DESC,username LIMIT 50",(rs,n)->new Score(rs.getString(1),rs.getInt(2)));}
  private void worker(HttpServletRequest r){if(!enabled||!eq("Bearer "+key,r.getHeader("Authorization")))throw err(HttpStatus.UNAUTHORIZED);}
+ private void expireExhausted(Timestamp now){
+  db.update("UPDATE judge_jobs SET status='JUDGE_ERROR',source=NULL,claim_token=NULL,lease_until=NULL WHERE status='RUNNING' AND lease_until<? AND attempts>=3",now);
+ }
  @PostMapping("/worker/claim") public synchronized ResponseEntity<Claim> claim(HttpServletRequest r){
   worker(r);Timestamp now=Timestamp.from(Instant.now());
-  db.update("UPDATE judge_jobs SET status='JUDGE_ERROR',source=NULL,claim_token=NULL,lease_until=NULL WHERE status='RUNNING' AND lease_until<? AND attempts>=3",now);
-  var ids=db.query("SELECT id FROM judge_jobs WHERE status='QUEUED' OR (status='RUNNING' AND lease_until<? AND attempts<3) ORDER BY created_at LIMIT 1",(rs,n)->rs.getObject(1,UUID.class),now);
+  expireExhausted(now);
+  var ids=db.query("SELECT id FROM judge_jobs WHERE status='QUEUED' OR (status='RUNNING' AND lease_until<? AND attempts<3) ORDER BY created_at,id LIMIT 1",(rs,n)->rs.getObject(1,UUID.class),now);
   if(ids.isEmpty())return ResponseEntity.noContent().build();UUID id=ids.getFirst(),token=UUID.randomUUID();
   if(db.update("UPDATE judge_jobs SET status='RUNNING',claim_token=?,lease_until=?,attempts=attempts+1 WHERE id=? AND (status='QUEUED' OR (status='RUNNING' AND lease_until<? AND attempts<3))",token,Timestamp.from(Instant.now().plusSeconds(300)),id,now)!=1)return ResponseEntity.noContent().build();
-  return ResponseEntity.ok(db.queryForObject("SELECT * FROM judge_jobs WHERE id=?",(rs,n)->new Claim(id,rs.getString("problem_id"),rs.getString("source"),token),id));
+  return ResponseEntity.ok(db.queryForObject("SELECT problem_id,source FROM judge_jobs WHERE id=?",(rs,n)->new Claim(id,rs.getString("problem_id"),rs.getString("source"),token),id));
  }
  @PostMapping(value="/worker/jobs/{id}/result",consumes="application/json") @ResponseStatus(HttpStatus.NO_CONTENT)
  public void result(@PathVariable UUID id,@RequestBody Result res,HttpServletRequest r){
