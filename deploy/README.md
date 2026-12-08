@@ -36,7 +36,17 @@ Only after these checks may a responsible operator set JUDGE_PUBLIC_RELEASE_APPR
 
 ## Current constraints
 
-Single control-plane instance; global auth throttle, 50 jobs per user per rolling day, 5 active jobs per user, 100 active total, 1,000 historical jobs per user and 10,000 historical jobs total, 10,000 registered accounts. Hard historical caps require operator archiving/retention. Queued jobs older than 15 minutes expire on the next submission or worker claim; no guarantee of cleanup while all activity stops. Sessions are in-memory. No HA, external monitoring, independent audit or live deployment has been performed. The provided Compose file is a reference configuration; mutable image tags must be replaced with reviewed digests before production. gVisor is a defense-in-depth boundary, not proof that escape is impossible.
+Single control-plane instance; global auth throttle, 50 jobs per user per rolling day, 5 active jobs per user, 100 active total, 1,000 historical jobs per user and 10,000 historical jobs total, 10,000 registered accounts. Hard historical caps require operator archiving/retention. Queued jobs older than 15 minutes and exhausted leases are swept every 60 seconds while the API is running, as well as on submission/claim. Historical terminal metadata is still retained until operator archiving. Sessions are in-memory. No HA, external monitoring, independent audit or live deployment has been performed. The provided Compose file is a reference configuration; mutable image tags must be replaced with reviewed digests before production. gVisor is a defense-in-depth boundary, not proof that escape is impossible.
+
+## Automated release evidence
+
+- [Public readiness CI](https://github.com/punith2625158-afk/online-judge/actions/workflows/public-readiness.yml): gVisor execution and deployment configuration.
+- [Operations readiness CI](https://github.com/punith2625158-afk/online-judge/actions/workflows/operations.yml): bounded 100-request admission test and fresh-database restore.
+- [Container image audit](https://github.com/punith2625158-afk/online-judge/actions/workflows/image-audit.yml): API, runner, PostgreSQL and gateway images; HIGH/CRITICAL findings fail the job. Review actual logs and scan coverage.
+- [Dependency audit](https://github.com/punith2625158-afk/online-judge/actions/workflows/dependency-audit.yml): manifest vulnerability scan. Verify resolved dependencies and scan coverage separately.
+- [Backend CI](https://github.com/punith2625158-afk/online-judge/actions/workflows/ci.yml): application and browser integration.
+
+These automated checks are not substitutes for target-host security testing, monitored service capacity, encrypted off-host backups, or an independent audit. The admission test does not measure execution throughput.
 
 ## Emergency stop
 
