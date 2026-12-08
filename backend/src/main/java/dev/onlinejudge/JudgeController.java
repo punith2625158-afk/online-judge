@@ -47,6 +47,7 @@ public class JudgeController {
  @PostMapping(value="/login",consumes="application/json")
  public Login login(@RequestBody Credentials c,HttpServletRequest r){String u=validate(c);var rows=db.query("SELECT salt,password_hash FROM judge_users WHERE username=?",(rs,n)->new String[]{rs.getString(1),rs.getString(2)},u);String actual=hash(c.password(),rows.isEmpty()?new byte[16]:Base64.getDecoder().decode(rows.getFirst()[0]));if(rows.isEmpty()||!eq(actual,rows.getFirst()[1]))throw err(HttpStatus.UNAUTHORIZED);return session(r,u);}
  private String user(HttpServletRequest r,boolean write){var s=r.getSession(false);if(s==null||s.getAttribute("user")==null)throw err(HttpStatus.UNAUTHORIZED);if(write&&!eq((String)s.getAttribute("csrf"),r.getHeader("X-CSRF-Token")))throw err(HttpStatus.FORBIDDEN);return (String)s.getAttribute("user");}
+ @GetMapping("/capabilities") public Map<String,Boolean> capabilities(){return Map.of("executionEnabled",enabled,"workerAvailable",enabled&&(!publicMode||workerAvailable()));}
  @GetMapping("/session") public Login current(HttpServletRequest r){return new Login(user(r,false),(String)r.getSession(false).getAttribute("csrf"),enabled);}
  @PostMapping("/logout") @ResponseStatus(HttpStatus.NO_CONTENT) public void logout(HttpServletRequest r){user(r,true);r.getSession(false).invalidate();}
  @PostMapping(value="/jobs",consumes="application/json") @ResponseStatus(HttpStatus.ACCEPTED)
