@@ -61,3 +61,23 @@ test('reference output and draft preservation in a guest workspace',async({page}
  await expect(page.locator('#account')).toContainText('draft_test_user');
  await expect(page.locator('#code')).toHaveValue('// guest draft');
 });
+
+test('catalog filters, review progress and editor metrics on mobile',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8080');
+ await expect(page.locator('#catalogCount')).toHaveText('12/12');
+ await page.locator('#difficultyFilter').selectOption('Hard');
+ await expect(page.locator('#catalog button')).toHaveCount(2);
+ await page.getByRole('button',{name:/Longest increasing subsequence/}).click();
+ await page.locator('#referenceRun').click();
+ await expect(page.locator('#referenceOutput')).toHaveText('4');
+ await page.locator('#reviewed').click();
+ await expect(page.locator('#progressLabel')).toHaveText('1 / 12 reviewed');
+ await page.locator('#code').fill('class Main {\n}');
+ await expect(page.locator('#lines')).toHaveText('1\n2');
+ await page.reload();
+ await expect(page.locator('#progressLabel')).toHaveText('1 / 12 reviewed');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+ expect(errors).toEqual([]);
+});
