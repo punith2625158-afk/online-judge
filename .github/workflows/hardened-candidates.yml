@@ -1,0 +1,73 @@
+name: Hardened image candidates
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/database/**','deploy/nginx/**','deploy/compose.hardened.yaml','backend/**','.github/workflows/hardened-candidates.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      JUDGE_PUBLIC_HOST: judge.example.org
+      JUDGE_WORKER_HOST: worker.example.org
+      JUDGE_WORKER_CIDR: 192.0.2.10/32
+      JUDGE_DB_PASSWORD: ci-only-password
+      JUDGE_CERT_DIRECTORY: /tmp/judge-certs
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f deploy/compose.public.yaml -f deploy/compose.hardened.yaml config -q
+      - run: docker build --pull -t judge-db:ci deploy/database
+      - run: docker build --pull -t judge-nginx:ci deploy/nginx
+      - run: docker build -t judge-api:ci backend
+      - name: Start isolated control plane and generate disposable test certificates
+        run: |
+          mkdir -p /tmp/judge-certs/{public,worker}
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=judge.example.org -addext 'subjectAltName=DNS:judge.example.org,DNS:worker.example.org' -keyout /tmp/judge-certs/public/privkey.pem -out /tmp/judge-certs/public/fullchain.pem
+          cp /tmp/judge-certs/public/*.pem /tmp/judge-certs/worker/
+          docker network create judge-ci
+          docker run -d --name judge-db --network judge-ci --network-alias db -e POSTGRES_USER=judge -e POSTGRES_DB=judge -e POSTGRES_PASSWORD=ci-only-password judge-db:ci
+          for i in $(seq 1 60); do docker exec judge-db pg_isready -h 127.0.0.1 -U judge -d judge && break; sleep 1; done
+          docker exec judge-db pg_isready -h 127.0.0.1 -U judge -d judge
+          docker run -d --name judge-api --network judge-ci --network-alias api -e JUDGE_BIND=0.0.0.0 -e JUDGE_DB_URL=jdbc:postgresql://db:5432/judge -e JUDGE_DB_PASSWORD=ci-only-password -e JUDGE_PUBLIC_MODE=true -e JUDGE_PUBLIC_ORIGIN=https://judge.example.org:8443 -e JUDGE_SECURE_COOKIE=true -e JUDGE_EXECUTION_ENABLED=false judge-api:ci
+          docker run -d --name judge-gateway --network judge-ci -p 127.0.0.1:8443:443 -e JUDGE_PUBLIC_HOST -e JUDGE_WORKER_HOST -e JUDGE_WORKER_CIDR -v /tmp/judge-certs:/certs:ro judge-nginx:ci
+      - name: Verify TLS, blocked routes, origin checks, database and disabled execution
+        run: |
+          public() { curl --noproxy '*' --cacert /tmp/judge-certs/public/fullchain.pem --resolve judge.example.org:8443:127.0.0.1 "$@"; }
+          for i in $(seq 1 60); do public -fsS https://judge.example.org:8443/api/problems && break; sleep 1; done
+          public -fsS https://judge.example.org:8443/api/problems
+          test "$(public -s -o /dev/null -w '%{http_code}' https://judge.example.org:8443/api/v2/worker/claim)" = 404
+          test "$(public -s -o /dev/null -w '%{http_code}' https://judge.example.org:8443/actuator/health)" = 404
+          test "$(public -s -o /dev/null -w '%{http_code}' -H 'Origin: https://evil.example.org' -H 'Content-Type: application/json' -d '{}' https://judge.example.org:8443/api/v2/register)" = 403
+          public -fsS -D /tmp/headers -H 'Origin: https://judge.example.org:8443' -H 'Content-Type: application/json' -d '{"username":"release_test","password":"ci-only-test-password"}' https://judge.example.org:8443/api/v2/register > /tmp/session.json
+          python3 -c 'import json; assert json.load(open("/tmp/session.json"))["executionEnabled"] is False'
+          grep -i 'set-cookie:.*Secure' /tmp/headers
+          test "$(curl --noproxy '*' --cacert /tmp/judge-certs/public/fullchain.pem --resolve worker.example.org:8443:127.0.0.1 -s -o /dev/null -w '%{http_code}' -X POST https://worker.example.org:8443/api/v2/worker/claim)" = 403
+          test "$(docker exec judge-db psql -U judge -d judge -Atc 'SELECT COUNT(*) FROM judge_users')" = 1
+      - if: failure()
+        run: docker logs judge-db || true; docker logs judge-api || true; docker logs judge-gateway || true
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: judge-db:ci
+            directory: deploy/database
+          - image: judge-nginx:ci
+            directory: deploy/nginx
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --pull -t "${{ matrix.image }}" "${{ matrix.directory }}"
+      - uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: image
+          image-ref: ${{ matrix.image }}
+          format: table
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+          ignore-unfixed: false
+          vuln-type: os,library
