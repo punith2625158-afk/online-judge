@@ -11,8 +11,13 @@ public class PublicReleaseGuard {
     @Value("${judge.public.release-approved:false}") boolean approved,
     @Value("${server.servlet.session.cookie.secure:false}") boolean secureCookies,
     @Value("${judge.public.origin:}") String origin,
-    @Value("${judge.worker.key:}") String key) {
+    @Value("${judge.worker.key:}") String key,
+    @Value("${server.address:127.0.0.1}") String bind) {
+  validateBinding(publicMode,bind);
   validate(publicMode,execution,approved,secureCookies,origin,key);
+ }
+ static void validateBinding(boolean publicMode,String bind){
+  if(!publicMode&&!java.util.Set.of("127.0.0.1","::1").contains(bind))throw new IllegalStateException("Non-loopback binding requires public mode");
  }
  static void validate(boolean publicMode,boolean execution,boolean approved,boolean secureCookies,String origin,String key){
   if(!publicMode)return;
