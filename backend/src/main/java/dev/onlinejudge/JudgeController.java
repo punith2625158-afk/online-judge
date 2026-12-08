@@ -22,7 +22,6 @@ public class JudgeController {
  private final boolean publicMode;
  private final java.util.concurrent.atomic.AtomicLong lastWorkerContact=new java.util.concurrent.atomic.AtomicLong(Long.MIN_VALUE);
  private final SecureRandom random=new SecureRandom();
- private static final Set<String> PROBLEMS=Set.of("sum","reverse","palindrome");
  private static final int MAX_USER_HISTORY=1000, MAX_TOTAL_HISTORY=10000;
  private static final Set<String> VERDICTS=Set.of("ACCEPTED","WRONG_ANSWER","COMPILE_ERROR","RUNTIME_ERROR","TIME_LIMIT_EXCEEDED","OUTPUT_LIMIT_EXCEEDED","JUDGE_ERROR");
  public JudgeController(JdbcTemplate db,@Value("${judge.execution.enabled:false}") boolean enabled,@Value("${judge.worker.key:}") String key,@Value("${judge.public.mode:false}") boolean publicMode){this.db=db;this.enabled=enabled;this.key=key;this.publicMode=publicMode;if(enabled&&key.length()<32)throw new IllegalStateException("Worker key too short");}
@@ -52,7 +51,7 @@ public class JudgeController {
  @PostMapping("/logout") @ResponseStatus(HttpStatus.NO_CONTENT) public void logout(HttpServletRequest r){user(r,true);r.getSession(false).invalidate();}
  @PostMapping(value="/jobs",consumes="application/json") @ResponseStatus(HttpStatus.ACCEPTED)
  public synchronized Job submit(@RequestBody Submit body,HttpServletRequest r){
-  String u=user(r,true);if(body==null||!PROBLEMS.contains(Objects.toString(body.problemId(),""))||body.source()==null||body.source().isBlank()||body.source().length()>16000||body.source().indexOf(0)>=0||!StandardCharsets.UTF_8.newEncoder().canEncode(body.source()))throw err(HttpStatus.BAD_REQUEST);
+  String u=user(r,true);if(body==null||!ProblemController.contains(body.problemId())||body.source()==null||body.source().isBlank()||body.source().length()>16000||body.source().indexOf(0)>=0||!StandardCharsets.UTF_8.newEncoder().canEncode(body.source()))throw err(HttpStatus.BAD_REQUEST);
   if(!enabled||(publicMode&&!workerAvailable()))throw err(HttpStatus.SERVICE_UNAVAILABLE);
   expireExhausted(Timestamp.from(Instant.now()));
   if(publicMode&&db.queryForObject("SELECT COUNT(*) FROM judge_jobs WHERE username=? AND created_at>=?",Integer.class,u,Timestamp.from(Instant.now().minusSeconds(86400)))>=50)throw err(HttpStatus.TOO_MANY_REQUESTS);
