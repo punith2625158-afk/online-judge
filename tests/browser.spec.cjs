@@ -19,3 +19,21 @@ test('interactive coding workspace',async({page})=>{
  await page.locator('#account').click();
  await expect(page.locator('#submit')).toBeDisabled();
 });
+
+test('blocks auth actions until initial session resolves',async({page})=>{
+ let release,started;
+ const gate=new Promise(r=>release=r),requested=new Promise(r=>started=r);
+ await page.route('**/api/v2/session',async route=>{started();await gate;await route.fulfill({status:401,contentType:'application/json',body:'{}'});});
+ await page.goto('http://127.0.0.1:8080');
+ await requested;
+ try{
+  await expect(page.locator('#account')).toBeDisabled();
+  await expect(page.locator('#submit')).toBeDisabled();
+ }finally{release();}
+ await expect(page.locator('#account')).toBeEnabled();
+ await page.locator('#account').click();
+ await page.locator('#password').fill('temporary-password');
+ await page.locator('#closeDialog').click();
+ await page.locator('#account').click();
+ await expect(page.locator('#password')).toHaveValue('');
+});
