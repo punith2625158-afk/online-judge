@@ -1,16 +1,16 @@
 package dev.onlinejudge;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.web.servlet.MockMvc;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 @SpringBootTest @AutoConfigureMockMvc
 class SubmissionControllerTest {
  @Autowired MockMvc mvc;
- @Autowired ObjectMapper json;
+ @Autowired JsonMapper json;
  @Test void acceptsAndRetrievesMetadata() throws Exception {
  var res=mvc.perform(post("/api/submissions").contentType("application/json").content(json.writeValueAsString(new SubmissionController.Request("sum","java","class Main {}")))).andExpect(status().isAccepted()).andExpect(jsonPath("$.status").value("NOT_EVALUATED")).andReturn();
  var id=json.readTree(res.getResponse().getContentAsString()).get("id").asText();
