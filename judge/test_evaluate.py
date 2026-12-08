@@ -14,6 +14,18 @@ class EvaluationTests(unittest.TestCase):
         for verdict in ["COMPILE_ERROR","RUNTIME_ERROR","TIME_LIMIT_EXCEEDED","OUTPUT_LIMIT_EXCEEDED","JUDGE_ERROR"]:
             with self.subTest(verdict=verdict):
                 self.assertEqual(evaluate("sum","x",lambda s,i:(verdict,""))["verdict"],verdict)
+    def test_rejects_extra_blank_lines(self):
+        self.assertEqual(evaluate("sum","x",lambda s,i:("OK","5\n\n"))["verdict"],"WRONG_ANSWER")
+    def test_accepts_single_crlf(self):
+        answers=dict(CASES["sum"])
+        self.assertEqual(evaluate("sum","x",lambda s,i:("OK",answers[i]+"\r\n"))["verdict"],"ACCEPTED")
+    def test_rejects_nul(self):
+        with self.assertRaises(ValueError):
+            evaluate("sum","class\x00 Main {}")
+    def test_partial_count(self):
+        answers=dict(CASES["sum"])
+        self.assertEqual(evaluate("sum","x",lambda s,i:("OK",answers[i] if i=="7 -2\n" else "wrong")),
+                         {"verdict":"WRONG_ANSWER","passed":1,"total":5})
     def test_invalid(self):
         for problem,source in [("bad","x"),("sum",""),("sum","x"*16001)]:
             with self.assertRaises(ValueError):
