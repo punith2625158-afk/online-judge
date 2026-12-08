@@ -2,6 +2,7 @@
 import argparse
 import base64
 import json
+import os
 import pathlib
 import selectors
 import subprocess
@@ -13,16 +14,19 @@ IMAGE = "online-judge-runner:local"
 MAX_OUTPUT = 65536
 VERDICTS = {20: "COMPILE_ERROR", 21: "TIME_LIMIT_EXCEEDED", 22: "RUNTIME_ERROR"}
 
-def run_case(source, stdin):
+def run_case(source, stdin, *, runtime="runc", image=IMAGE):
+    if runtime not in ("runc", "runsc"):
+        raise ValueError("Unsupported sandbox runtime")
     name = "oj-" + uuid.uuid4().hex
     payload = base64.b64encode(source.encode()) + b"\n" + base64.b64encode(stdin.encode()) + b"\n"
     cmd = ["docker", "run", "--rm", "-i", "--name", name, "--pull=never",
+           "--runtime="+runtime,
            "--network=none", "--read-only", "--cap-drop=ALL",
            "--security-opt=no-new-privileges", "--user=65532:65532",
            "--memory=256m", "--memory-swap=256m", "--cpus=1", "--pids-limit=64",
            "--ulimit=nofile=128:128", "--log-driver=none",
            "--tmpfs=/work:rw,nosuid,nodev,noexec,size=32m,mode=1777",
-           "--tmpfs=/tmp:rw,nosuid,nodev,noexec,size=16m,mode=1777", IMAGE]
+           "--tmpfs=/tmp:rw,nosuid,nodev,noexec,size=16m,mode=1777", image]
     proc = None
     try:
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -101,7 +105,8 @@ def evaluate(problem, source, runner=run_case):
         if verdict != "OK":
             break
         # Preserve interior spaces; allow only terminal line ending differences.
-        if actual.removesuffix("\n").removesuffix("\r") != expected:
+        normalized = actual[:-2] if actual.endswith("\r\n") else actual[:-1] if actual.endswith("\n") else actual
+        if normalized != expected:
             verdict = "WRONG_ANSWER"
             break
         passed += 1
