@@ -87,7 +87,7 @@
    return {...change(lineStart,lineStart+n,"",Math.max(lineStart,start-n)),selectionEnd:Math.max(lineStart,end-n)};
   }
   if(key==="Tab")return change(start,end,INDENT);
-  if(key==="Backspace"&&start===end&&start>0&&PAIRS[value[start-1]]===value[start])return change(start-1,end+1,"");
+  if(key==="Backspace"&&start===end&&start>0&&Object.hasOwn(PAIRS,value[start-1])&&PAIRS[value[start-1]]===value[start])return change(start-1,end+1,"");
   if(key==="Backspace"&&start===end&&base===left&&base.length){
    const n=base.endsWith("\t")?1:Math.min(base.length,base.length%4||4);
    return change(start-n,end,"");
@@ -117,7 +117,7 @@
  function apply(editor,edit){
   if(editor.value.length-(edit.to-edit.from)+edit.text.length>LIMIT)return false;
   const expected=editor.value.slice(0,edit.from)+edit.text+editor.value.slice(edit.to);
-  if(edit.from===edit.to&&!edit.text){editor.setSelectionRange(edit.caret);return true;}
+  if(edit.from===edit.to&&!edit.text){editor.setSelectionRange(edit.caret,edit.caret);return true;}
   editor.setSelectionRange(edit.from,edit.to);
   // Native insertText keeps browser undo history when supported.
   let applied=false;
