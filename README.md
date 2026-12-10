@@ -1,8 +1,16 @@
 # Online Judge
 
-A local-first coding practice application with a responsive Java editor, Spring Boot REST API, PostgreSQL queue, and independent Docker-based Java judge.
+A Java coding-practice app with a responsive browser editor and a Spring Boot API. The full local stack uses PostgreSQL for durable job claims and a separate Python worker for Docker-based judging.
 
 [![CI](https://github.com/punith2625158-afk/online-judge/actions/workflows/ci.yml/badge.svg)](https://github.com/punith2625158-afk/online-judge/actions/workflows/ci.yml)
+
+## Try the live preview
+
+**[Open Online Judge](https://online-judge-production-8c798a73.up.railway.app/)** · [Verified browser and backend checks](https://github.com/punith2625158-afk/online-judge/actions/runs/48563002349)
+
+Pick a problem, edit its Java template, and use **Reference output** to check a custom input. For the sum problem, try `2 3`; the reference result is `5`. You can also download your edited Java file.
+
+The preview offers 12 problems and does **not** compile or execute submitted code. The fixed-algorithm reference output is not a verdict on your code. Run the full judge locally with trusted fixtures only.
 
 ## Features
 
@@ -47,8 +55,8 @@ Check Actions for actual results; a configured test is not a passed test.
 
 ## Public release candidate
 
-See [deployment and release gate](deploy/README.md). Public mode requires HTTPS, secure cookies, explicit release approval and a separately provisioned gVisor worker. The worker pins the image by immutable local ID and refuses to claim work if runsc or its Java smoke test fails. Public execution is disabled by default. No internet deployment or independent security approval is claimed.
+See [deployment and release gate](deploy/README.md). Public mode requires HTTPS, secure cookies, explicit release approval and a separately provisioned gVisor worker. The worker pins the image by immutable local ID and refuses to claim work if runsc or its Java smoke test fails. Public execution is disabled by default. The live preview is separate and keeps submitted-code execution disabled. No independent security approval is claimed.
 
 ## Limitations
 
-The tested local MVP and the gated public release candidate are not a verified public multi-tenant service. Docker isolation is not sufficient assurance against hostile code. Session and admission limits assume a single API instance. Test fixtures are public. The UI uses native JavaScript/CSS rather than React. No production deployment, independent penetration test, distributed rate limiting, formal verification, or full dependency vulnerability assessment is claimed. See [security review](docs/security-review.md).
+The tested local MVP and the gated public release candidate are not a verified public multi-tenant service. Docker isolation is not sufficient assurance against hostile code. Session and admission limits assume a single API instance. Test fixtures are public. The UI uses native JavaScript/CSS rather than React. No production deployment of the execution service, independent penetration test, distributed rate limiting, formal verification, or full dependency vulnerability assessment is claimed. See [security review](docs/security-review.md).
