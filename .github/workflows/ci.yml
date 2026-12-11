@@ -15,7 +15,25 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - run: mvn -B verify
+          cache-dependency-path: backend/pom.xml
+      - name: Verify backend (retry Maven Central rate limits only)
+        shell: bash
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            log=$(mktemp)
+            if mvn -B verify 2>&1 | tee "$log"; then
+              rm -f "$log"
+              exit 0
+            fi
+            if ! grep -Eq 'HTTP Status: 429|status 429' "$log" || [ "$attempt" -eq 3 ]; then
+              rm -f "$log"
+              exit 1
+            fi
+            rm -f "$log"
+            sleep $((attempt * 30))
+          done
+          exit 1
   judge:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -64,6 +82,7 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+          cache-dependency-path: backend/pom.xml
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
