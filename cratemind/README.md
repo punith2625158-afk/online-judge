@@ -1,5 +1,7 @@
 # CrateMind
 
+[Open the live demo](https://cratemind-lab.vercel.app/) · Select **Neural only** and press **Play** for the 16-push solution on layout 1001.
+
 **Can a neural network identify promising warehouse puzzle moves that a distance heuristic misses?** CrateMind combines supervised learning with graph search. It learns from exact solutions to generated three-crate Sokoban layouts. No LLM, API key or remote inference service is needed.
 
 ## Results on 80 held-out layouts
@@ -54,3 +56,9 @@ For each test seed 1000–1079 the benchmark takes one farthest solvable state f
 ## Limits
 
 The benchmark covers one synthetic generator, a fixed crate count, known-solvable starts and one training seed. It does not measure real robot navigation, arbitrary warehouse layouts or unsolvable-start detection. Stronger follow-up comparisons would include A* without a tight budget, several model seeds and larger boards. The console binds to loopback for local demos.
+
+## Hosted inference
+
+[Live solver example](https://cratemind-lab.vercel.app/api/solve?seed=2378)
+
+The Vercel project uses index.html, results.json, model.json, planner.py, api/solve.py and vercel.json from this directory. Upload only these six files with paths preserved. The hosted function uses standard-library inference from the trained weights. Search rounds scores to ten decimal places before tie-breaking to avoid divergent floating-point rankings. The model parity test compares all paths and expansion counts on the 80 reference layouts. Local training dependencies are separate from hosting. Deployments are manual.

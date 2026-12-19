@@ -9,6 +9,8 @@ rank = guided(load_model())
 
 class Console(BaseHTTPRequestHandler):
     def do_GET(self):
+        if self.path.startswith('/api/solve?seed='):
+            self.path = '/solve/' + self.path.split('=', 1)[1]
         if self.path == '/':
             body, mime = (ROOT/'index.html').read_bytes(), 'text/html'
         elif self.path == '/results.json':

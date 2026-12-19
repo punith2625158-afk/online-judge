@@ -44,6 +44,11 @@ class Audit(unittest.TestCase):
         for r in self.rows:
             self.assertEqual(r, json.loads(json.dumps(case(r['seed'], rank))))
 
+    def test_hosted_model(self):
+        from api.solve import run
+        for r in self.rows:
+            self.assertEqual(r, json.loads(json.dumps(run(r['seed']))))
+
     def test_optimum(self):
         for r in self.rows:
             self.assertEqual(exact(r), r['optimal'], r['seed'])

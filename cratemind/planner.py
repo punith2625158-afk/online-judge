@@ -132,5 +132,5 @@ def solve(board, initial, rank=None, budget=80):
             continue
         scores = rank(board, children) if rank else [board.match(c[0]) for c in children]
         for score, child in zip(scores, children):
-            heappush(queue, (score, next(serial), child))
+            heappush(queue, (round(float(score), 10), next(serial), child))
     return None, expanded

@@ -27,7 +27,7 @@ h2{margin:0;font-size:18px}strong{color:#c2f79d;font-size:21px}
 @media(max-width:660px){body{padding:14px}main{gap:8px}article{padding:8px}.grid{gap:2px;margin:12px 0}h2{font-size:15px}small,output{font-size:12px}.bar{gap:4px}}
 </style>
 <header>◈ CrateMind <small>NEURAL SEARCH / 01</small></header>
-<h1>Can learning save pushes?</h1>
+<h1>Which planner solves it?</h1>
 <p id="summary">Loading the benchmark…</p>
 <div class="controls">
 <select id="filter" aria-label="Benchmark subset"><option value="all">All layouts</option><option value="wins">Neural only</option><option value="losses">Baseline only</option><option value="both">Both solved</option><option value="neither">Neither solved</option></select>
@@ -102,14 +102,14 @@ $('fresh').onclick=async()=>{
   const controls=['filter','layout','fresh','reset','play','range']
   controls.forEach(k=>$(k).disabled=true)
   try{
-    const response=await fetch('/solve/'+seed)
+    const response=await fetch('/api/solve?seed='+seed)
     if(!response.ok)throw Error()
     const row=await response.json()
     $('layout').replaceChildren(new Option('Live '+seed,seed),...rows.map(r=>new Option('Layout '+r.seed,r.seed)))
     $('filter').value='all'
     $('layout').onchange=()=>show(rows.find(r=>r.seed===Number($('layout').value))||row)
     show(row)
-  }catch{$('status').textContent='Solver unavailable. Start python app.py and reload.'}
+  }catch{$('status').textContent='Solver unavailable. Please retry.'}
   finally{controls.forEach(k=>$(k).disabled=false);$('play').disabled=!Number($('range').max)}
 }
 async function init(){
