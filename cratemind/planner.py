@@ -105,7 +105,7 @@ class Board:
                 sum(b in t for b in boxes for t in self.cost)]
 
 
-def solve(board, initial, rank=None, budget=80):
+def solve(board, initial, rank=None, budget=80, trace=None):
     """Greedy graph search. Both variants share pruning and tie-breaking."""
     serial = count()
     queue = [(0, next(serial), initial)]
@@ -122,6 +122,8 @@ def solve(board, initial, rank=None, budget=80):
         if expanded >= budget:
             break
         expanded += 1
+        if trace is not None:
+            trace.append(s[0])
         children = []
         for child, move in board.moves(s):
             if child in parent or board.match(child[0]) >= INF:

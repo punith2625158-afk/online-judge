@@ -13,6 +13,22 @@
 
 The neural planner solved 16 cases the baseline missed and lost two the baseline solved. Both solved 60 and both failed two. This is a **17.5 percentage point** gain on this fixed benchmark. Search expansions measure work in the graph. Model inference adds per-node cost, so these results do not establish a wall-clock speedup.
 
+## Search budget sensitivity
+
+| Allowed expansions | Baseline solved | Neural solved |
+|---:|---:|---:|
+| 16 | 39 | 47 |
+| 24 | 56 | 68 |
+| 40 | 62 | 76 |
+| 80 | 68 | 79 |
+| 160 | 76 | 80 |
+
+The neural advantage shrinks to four extra solutions at 160 expansions. These are repeated measurements on the same 80 layouts. The 40-expansion benchmark remains the primary comparison.
+
+Try layout 1001 at 40 expansions. Select **Search heatmap** to see where crates appeared during search, then move the slider. Each square counts the fraction of expanded states containing a crate there. The orange intensity uses a square-root scale. This shows search occupancy, not model attention. Switch back to play the solution.
+
+The planner uses the budget only as a stopping condition. The console truncates deterministic traces recorded at 160 expansions to show smaller budgets immediately. The test suite independently reruns both planners for every layout at each budget and checks the paths, counts and recorded positions. Run `python lab.py` after changing the saved model to regenerate lab.json. Live API results include up to 160 expansions and the full trace for each planner.
+
 ## Run the comparison
 
 Use Python 3.12. From the repository root on the cratemind branch run the following in a virtual environment.
@@ -30,6 +46,7 @@ Open [the local console](http://127.0.0.1:8090). Choose **Neural only** to see t
 ```sh
 python -m unittest -v
 python experiment.py
+python lab.py
 python -m unittest -v
 ```
 
@@ -61,4 +78,4 @@ The benchmark covers one synthetic generator, a fixed crate count, known-solvabl
 
 [Live solver example](https://cratemind-lab.vercel.app/api/solve?seed=2378)
 
-The Vercel project uses index.html, results.json, model.json, planner.py, api/solve.py and vercel.json from this directory. Upload only these six files with paths preserved. The hosted function uses standard-library inference from the trained weights. Search rounds scores to ten decimal places before tie-breaking to avoid divergent floating-point rankings. The model parity test compares all paths and expansion counts on the 80 reference layouts. Local training dependencies are separate from hosting. Deployments are manual.
+The Vercel project uses index.html, lab.json, model.json, planner.py, api/solve.py and vercel.json from this directory. Upload only these six files with paths preserved. The hosted function uses standard-library inference from the trained weights. Search rounds scores to ten decimal places before tie-breaking to avoid divergent floating-point rankings. The model parity test compares all paths and expansion counts on the 80 reference layouts. Local training dependencies are separate from hosting. Deployments are manual.

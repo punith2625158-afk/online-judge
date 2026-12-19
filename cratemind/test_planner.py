@@ -77,3 +77,24 @@ class Audit(unittest.TestCase):
                     boxes.add(dest)
                     p = src
                 self.assertEqual(boxes, set(r['goals']))
+
+    def test_budget_replays(self):
+        from lab import BUDGETS, cutoff
+        from planner import solve
+        from api.solve import rank
+        rows = json.loads((ROOT/'lab.json').read_text())
+        self.assertEqual([r['seed'] for r in rows], list(TEST))
+        for row, original in zip(rows, self.rows):
+            board = layout(row['seed'])
+            initial = (tuple(row['boxes']), row['player'])
+            for name, scorer in [('baseline', None), ('neural', rank)]:
+                data = row[name]
+                self.assertEqual(cutoff(data, 40), original[name])
+                for budget in BUDGETS:
+                    trace = []
+                    path, count = solve(board, initial, scorer, budget, trace)
+                    self.assertEqual(cutoff(data, budget),
+                                     json.loads(json.dumps(dict(path=path, expanded=count))))
+                    self.assertEqual(data['trace'][:budget], list(map(list, trace)))
+        self.rows = rows
+        self.test_replay()

@@ -25,102 +25,164 @@ h2{margin:0;font-size:18px}strong{color:#c2f79d;font-size:21px}
 #range{flex:1;min-width:90px;accent-color:#b0ef89}
 #status{margin:16px 0}footer{margin-top:25px;border-top:1px solid #37423f;padding-top:18px}
 @media(max-width:660px){body{padding:14px}main{gap:8px}article{padding:8px}.grid{gap:2px;margin:12px 0}h2{font-size:15px}small,output{font-size:12px}.bar{gap:4px}}
+body{max-width:960px;background:radial-gradient(ellipse at top left,#192e29,transparent 55%),#0e1314}
+h1{font-size:clamp(30px,4vw,44px);margin:18px 0 4px}
+header{padding-bottom:14px}
+header a{color:#b7eb9c;font:14px system-ui}
+#summary{margin:0 0 16px}
+#budgets{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+#budgets button{font:14px monospace;padding:9px 15px}
+button[aria-pressed=true]{color:#142014;background:#b9ef9d;border-color:#b9ef9d}
+.controls{justify-content:flex-start;margin-top:12px}
+#fresh{margin-left:auto}
+#status{margin:0;color:#c6d2cc;font-size:14px}
+#mode{font-size:14px;padding:7px 12px}
+#compare{margin:16px 0 0}
+.grid{max-width:288px;margin:13px auto}
+main{margin:10px 0}
+article{border-top:2px solid #96caff}
+article+article{border-top-color:#b9ef9d}
+#baseRate{color:#96caff}
+.meter{height:5px;border-radius:4px;background:#36443f;margin:10px 0 6px}
+.meter div{height:100%;background:currentColor;border-radius:4px}
+#baselineMeter{color:#96caff}
+#neuralMeter{color:#b9ef9d}
+#legend{font-size:13px;line-height:1.45;margin:12px 0;color:#b8c6c0}
+footer{margin-top:18px}footer p{font-size:14px}
+@media(max-width:630px){
+body{padding:12px}.controls{gap:6px}select,button,#fresh{font-size:14px;padding:9px}
+#fresh{margin:0;width:100%}select{flex:1;min-width:0}#budgets button{padding:9px 11px}
+#budgets small{width:100%}article{padding:8px}strong{font-size:17px}
+.grid{gap:2px}h2{font-size:14px}output{font-size:11px}#step{font-size:12px}
+}
 </style>
-<header>◈ CrateMind <small>NEURAL SEARCH / 01</small></header>
-<h1>Which planner solves it?</h1>
-<p id="summary">Loading the benchmark…</p>
+<header>◈ CrateMind <a href="https://github.com/punith2625158-afk/online-judge/tree/cratemind/cratemind">Source &amp; methods ↗</a></header>
+<h1>How far can each planner get?</h1>
+<p id="summary">Loading the 80-layout benchmark…</p>
+<div id="budgets"><small>SEARCH LIMIT</small></div>
 <div class="controls">
-<select id="filter" aria-label="Benchmark subset"><option value="all">All layouts</option><option value="wins">Neural only</option><option value="losses">Baseline only</option><option value="both">Both solved</option><option value="neither">Neither solved</option></select>
+<select id="filter" aria-label="Benchmark subset"></select>
 <select id="layout" aria-label="Layout seed"></select>
-<button id="fresh">Solve a new layout</button>
+<button id="fresh" disabled>Solve a new layout</button>
 </div>
-<div id="status" role="status"></div>
+<div id="compare" class="bar"><div id="status" role="status"></div>
+<button id="mode" aria-pressed="false">Search heatmap</button></div>
 <main>
 <article><div class="bar"><h2>Assignment baseline</h2><strong id="baseRate"></strong></div>
-<div class="grid" id="baseline"></div><output id="baselineInfo"></output></article>
+<div class="grid" id="baseline"></div><div class="meter"><div id="baselineMeter"></div></div><output id="baselineInfo"></output></article>
 <article><div class="bar"><h2>Neural planner</h2><strong id="netRate"></strong></div>
-<div class="grid" id="neural"></div><output id="neuralInfo"></output></article>
+<div class="grid" id="neural"></div><div class="meter"><div id="neuralMeter"></div></div><output id="neuralInfo"></output></article>
 </main>
-<div class="controls"><button id="play">Play</button><button id="reset">Reset</button>
-<input type="range" min="0" value="0" id="range" aria-label="Push number"><output id="step"></output></div>
-<footer><small>BLUE • PUSHER &nbsp; / &nbsp; GOLD • CRATE &nbsp; / &nbsp; GREEN • TARGET</small>
-<p>Each step shows one push. Walking between pushes is omitted. An unsolved board stays at its start. The percentages above each board describe the full benchmark. New layouts use the saved network and do not change those scores.</p></footer>
+<div class="controls"><button id="play" disabled>Play</button><button id="reset">Reset</button>
+<input type="range" min="0" value="0" id="range" aria-label="Replay step"><output id="step"></output></div>
+<div id="legend"></div>
+<footer><small>ABOUT THIS EXPERIMENT</small>
+<p>Each expansion examines one configuration and its possible pushes. The baseline estimates crate travel to targets. A neural network trained on 30,652 examples adjusts that estimate. Both use the same legal moves and search limit.</p>
+<p>Percentages show solve rates on all 80 held-out synthetic layouts. The bars show how much of the limit each planner used on this layout. Live layouts run the trained network separately and never change benchmark scores.</p></footer>
 <script>
 const $=id=>document.getElementById(id)
-let rows=[],current,timer
+const names=['baseline','neural'], limits=[16,24,40,80,160]
+let rows=[],current,live,timer,limit=40,heat=false
+const result=(r,k)=>r[k].expanded<=limit?r[k].path:null
+const category=r=>result(r,'baseline')?(result(r,'neural')?'both':'losses'):(result(r,'neural')?'wins':'neither')
 function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
 function draw(){
+  if(!current)return
   const t=Number($('range').value)
-  $('step').textContent='Push '+t+' / '+$('range').max
-  for(const name of ['baseline','neural']){
-    const {path,expanded}=current[name]
-    const boxes=new Set(current.boxes)
+  $('step').textContent=(heat?'State ':'Push ')+t+' / '+$('range').max
+  for(const name of names){
+    const path=result(current,name), n=Math.min(limit,current[name].expanded)
+    const boxes=new Set(current.boxes), counts=new Array(64).fill(0)
     let player=current.player
-    for(const [from,to] of (path||[]).slice(0,t)){
+    if(heat){
+      for(const cells of current[name].trace.slice(0,Math.min(n,t)))for(const i of cells)counts[i]++
+    }else for(const [from,to] of (path||[]).slice(0,t)){
       boxes.delete(from);boxes.add(to);player=from
     }
     $(name).replaceChildren(...Array.from({length:64},(_,i)=>{
       const div=document.createElement('div')
-      div.className=['cell',current.floor.includes(i)?'':'wall',current.goals.includes(i)?'goal':'',boxes.has(i)?'box':'',player===i?'player':''].join(' ')
+      div.className=['cell',current.floor.includes(i)?'':'wall',current.goals.includes(i)?'goal':'',!heat&&boxes.has(i)?'box':'',!heat&&player===i?'player':''].join(' ')
+      if(heat&&counts[i]){
+        div.style.backgroundColor='rgba(255,164,64,'+(.16+.84*Math.sqrt(counts[i]/Math.min(n,t)))+')'
+        div.title=counts[i]+' of '+Math.min(n,t)+' expanded states'
+      }
       return div
     }))
-    $(name+'Info').textContent=expanded+' expanded · '+(path?path.length+' pushes':'Unsolved')
+    $(name+'Meter').style.width=100*n/limit+'%'
+    $(name+'Info').textContent=n+' expanded · '+(path?path.length+' pushes'+(path.length===current.optimal?' ✓':''):'Unsolved')
   }
 }
 function show(row){
+  if(!row)return
   stop();current=row
-  $('status').textContent='Layout '+row.seed+' · Exact minimum '+row.optimal+' pushes'
-  $('range').max=Math.max(row.baseline.path?.length||0,row.neural.path?.length||0)
-  $('range').value=0
-  $('play').disabled=Number($('range').max)===0
+  $('status').textContent='Layout '+row.seed+' · Minimum '+row.optimal+' pushes'
+  const max=Math.max(...names.map(k=>heat?Math.min(row[k].expanded,limit):result(row,k)?.length||0))
+  $('range').max=max
+  $('range').value=heat?max:0
+  $('play').disabled=!max
+  $('mode').setAttribute('aria-pressed',heat)
+  $('legend').textContent=heat?'Brighter orange means a crate occupied that square in a larger share of explored states. Green outlines mark targets. Drag to inspect earlier states.':
+    (max?'Blue pusher · Gold crate · Green target · ✓ Minimum pushes. Walking is omitted. Unsolved boards stay at the start.':'Neither planner solved this layout. Try the search heatmap or raise the limit.')
   draw()
 }
-function filter(){
-  const subset=rows.filter(r=>{
-    const a=r.baseline.path,b=r.neural.path
-    return ({all:true,wins:!a&&b,losses:a&&!b,both:a&&b,neither:!a&&!b})[$('filter').value]
-  })
-  $('layout').replaceChildren(...subset.map(r=>new Option('Layout '+r.seed,r.seed)))
-  if(subset.length)show(subset[0])
+function update(seed){
+  const labels={all:'All layouts',wins:'Neural only',losses:'Baseline only',both:'Both solved',neither:'Neither solved'}
+  const selected=$('filter').value||'all'
+  $('filter').replaceChildren(...Object.entries(labels).map(([k,label])=>{
+    const n=rows.filter(r=>k==='all'||category(r)===k).length
+    const opt=new Option(label+' ('+n+')',k);opt.disabled=!n;opt.selected=k===selected&&n>0;return opt
+  }))
+  if($('filter').selectedIndex<0)$('filter').value='all'
+  const active=$('filter').value
+  const subset=rows.filter(r=>active==='all'||category(r)===active)
+  if(live&&active==='all')subset.unshift(live)
+  $('layout').replaceChildren(...subset.map(r=>new Option((r===live?'Live ':'Layout ')+r.seed,r.seed)))
+  const row=subset.find(r=>r.seed===seed)||subset[0]
+  $('layout').value=row.seed
+  const [a,b]=names.map(k=>rows.filter(r=>result(r,k)).length)
+  $('summary').textContent='With '+limit+' expansions per layout, the neural planner solves '+b+' of 80 puzzles. The baseline solves '+a+'.'
+  $('baseRate').textContent=100*a/80+'%'
+  $('netRate').textContent=100*b/80+'%'
+  for(const btn of $('budgets').querySelectorAll('button'))btn.setAttribute('aria-pressed',Number(btn.textContent)===limit)
+  show(row)
 }
-$('layout').onchange=()=>show(rows.find(r=>r.seed===Number($('layout').value)))
-$('filter').onchange=filter
+$('layout').onchange=()=>update(Number($('layout').value))
+$('filter').onchange=()=>update()
+$('mode').onclick=()=>{heat=!heat;show(current)}
 $('range').oninput=()=>{stop();draw()}
-$('reset').onclick=()=>{if(current)show(current)}
+$('reset').onclick=()=>{stop();$('range').value=0;draw()}
 $('play').onclick=()=>{
   if(timer)return stop()
-  if(!current)return
   const slider=$('range')
   if(slider.value===slider.max)slider.value=0
   $('play').textContent='Pause'
-  timer=setInterval(()=>{slider.value=Number(slider.value)+1;draw();if(slider.value===slider.max)stop()},450)
+  timer=setInterval(()=>{slider.value=Number(slider.value)+1;draw();if(slider.value===slider.max)stop()},heat?100:450)
 }
 $('fresh').onclick=async()=>{
   stop()
   const seed=2000+Math.floor(Math.random()*998000)
   $('status').textContent='Solving layout '+seed+'…'
-  const controls=['filter','layout','fresh','reset','play','range']
-  controls.forEach(k=>$(k).disabled=true)
+  const controls=[...document.querySelectorAll('button,select,input')]
+  controls.forEach(k=>k.disabled=true)
   try{
-    const response=await fetch('/api/solve?seed='+seed)
+    const response=await fetch('/api/solve?seed='+seed,{signal:AbortSignal.timeout(20000)})
     if(!response.ok)throw Error()
-    const row=await response.json()
-    $('layout').replaceChildren(new Option('Live '+seed,seed),...rows.map(r=>new Option('Layout '+r.seed,r.seed)))
+    live=await response.json()
     $('filter').value='all'
-    $('layout').onchange=()=>show(rows.find(r=>r.seed===Number($('layout').value))||row)
-    show(row)
+    update(seed)
   }catch{$('status').textContent='Solver unavailable. Please retry.'}
-  finally{controls.forEach(k=>$(k).disabled=false);$('play').disabled=!Number($('range').max)}
+  finally{controls.forEach(k=>k.disabled=false);$('play').disabled=!Number($('range').max)}
 }
 async function init(){
-  const data=await (await fetch('/results.json')).json()
-  rows=data.cases
-  const {baseline,neural}=data.summary
-  $('summary').textContent=rows.length+' held-out layouts. Each planner gets '+data.budget+' expansions. The neural planner found '+neural.optimal+' minimum-push solutions versus '+baseline.optimal+' for the baseline.'
-  $('baseRate').textContent=100*baseline.solved/rows.length+'%'
-  $('netRate').textContent=100*neural.solved/rows.length+'%'
-  filter()
+  rows=await (await fetch('/lab.json')).json()
+  for(const n of limits){
+    const btn=document.createElement('button');btn.textContent=n
+    btn.onclick=()=>{limit=n;$('filter').value='all';update(current.seed)}
+    $('budgets').append(btn)
+  }
+  $('fresh').disabled=false
+  update(1001)
 }
-init().catch(()=>{$('status').textContent='Run python app.py to load the console.'})
+init().catch(()=>{$('status').textContent='Benchmark unavailable. Reload to retry.'})
 </script>
 </html>

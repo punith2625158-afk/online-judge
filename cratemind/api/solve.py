@@ -23,15 +23,18 @@ def rank(board, children):
     return [score(board.features(child)) for child in children]
 
 
-def run(seed):
+def run(seed, budget=40, record=False):
     board = layout(seed)
     oracle = board.oracle()
     state = max(oracle, key=oracle.get)
     data = dict(seed=seed, floor=sorted(board.floor), goals=board.goals,
                 boxes=state[0], player=state[1], optimal=oracle[state])
     for name, scorer in [('baseline', None), ('neural', rank)]:
-        path, expanded = solve(board, state, scorer, 40)
+        trace = [] if record else None
+        path, expanded = solve(board, state, scorer, budget, trace)
         data[name] = dict(path=path, expanded=expanded)
+        if record:
+            data[name]["trace"] = trace
     return data
 
 
@@ -40,7 +43,7 @@ class handler(BaseHTTPRequestHandler):
         match = re.fullmatch(r'seed=([0-9]{4,6})', urlsplit(self.path).query)
         if not match or int(match[1]) < 2000:
             return self.send_error(400)
-        body = json.dumps(run(int(match[1]))).encode()
+        body = json.dumps(run(int(match[1]), 160, True)).encode()
         self.send_response(200)
         self.send_header('Content-Type', 'application/json')
         self.send_header('Cache-Control', 'public, max-age=3600, s-maxage=86400')

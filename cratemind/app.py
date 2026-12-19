@@ -2,9 +2,10 @@
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-from experiment import ROOT, case, guided, load_model
+from pathlib import Path
+from api.solve import run
+ROOT = Path(__file__).resolve().parent
 
-rank = guided(load_model())
 
 
 class Console(BaseHTTPRequestHandler):
@@ -13,13 +14,13 @@ class Console(BaseHTTPRequestHandler):
             self.path = '/solve/' + self.path.split('=', 1)[1]
         if self.path == '/':
             body, mime = (ROOT/'index.html').read_bytes(), 'text/html'
-        elif self.path == '/results.json':
-            body, mime = (ROOT/'results.json').read_bytes(), 'application/json'
+        elif self.path in ("/results.json", "/lab.json"):
+            body, mime = (ROOT/self.path[1:]).read_bytes(), 'application/json'
         elif self.path.startswith('/solve/'):
             seed = self.path[7:]
             if not seed.isascii() or not seed.isdecimal() or len(seed) > 6 or int(seed) < 2000:
                 return self.send_error(400)
-            body = json.dumps(case(int(seed), rank)).encode()
+            body = json.dumps(run(int(seed), 160, True)).encode()
             mime = 'application/json'
         else:
             return self.send_error(404)
