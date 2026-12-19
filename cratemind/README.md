@@ -1,0 +1,56 @@
+# CrateMind
+
+**Can a neural network identify promising warehouse puzzle moves that a distance heuristic misses?** CrateMind combines supervised learning with graph search. It learns from exact solutions to generated three-crate Sokoban layouts. No LLM, API key or remote inference service is needed.
+
+## Results on 80 held-out layouts
+
+| Planner | Solved within 40 expansions | Minimum-push solutions | Mean states expanded, including failures |
+| --- | ---: | ---: | ---: |
+| Wall-aware minimum assignment | 62/80 (77.5%) | 55 | 22.05 |
+| Assignment + learned residual | 76/80 (95%) | 66 | 17.52 |
+
+The neural planner solved 16 cases the baseline missed and lost two the baseline solved. Both solved 60 and both failed two. This is a **17.5 percentage point** gain on this fixed benchmark. Search expansions measure work in the graph. Model inference adds per-node cost, so these results do not establish a wall-clock speedup.
+
+## Run the comparison
+
+Use Python 3.12. From the repository root on the cratemind branch run the following in a virtual environment.
+
+```sh
+cd cratemind
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Open [the local console](http://127.0.0.1:8090). Choose **Neural only** to see the first win on seed 1001. Choose **Baseline only** to see counterexamples. Scrub the push slider or play the two paths together. **Solve a new layout** runs both planners on a fresh seed outside the benchmark. To reproduce a live case, request a URL such as [/solve/2378](http://127.0.0.1:8090/solve/2378).
+
+## Reproduce the experiment
+
+```sh
+python -m unittest -v
+python experiment.py
+python -m unittest -v
+```
+
+The first run checks the committed weights and results. Training overwrites model.json and results.json. Set OPENBLAS_NUM_THREADS and OMP_NUM_THREADS to 1 before training for the reference configuration. Numerical differences across platforms can affect rankings. The serialized model uses plain JSON and NumPy inference. Training checks the exported network against scikit-learn predictions.
+
+### 1. Build the teacher
+
+Each 6×6 floor has five interior obstacles and three destinations. A state stores sorted crate positions and the smallest cell accessible to the pusher without moving a crate. This merges equivalent walking routes. Multi-source reverse BFS starts at every solved pusher component and enumerates valid predecessor pushes. Its labels measure minimum pushes, ignoring walking distance.
+
+### 2. Learn the extra cost
+
+Training uses seeds 0–119 and 30,652 labeled examples. The baseline assigns crates to distinct targets by trying all six permutations of reverse-push distances, ignoring other crates. The target for solvable states is the exact cost minus that lower bound. Sampled unreachable neighbors with finite assignment cost receive a penalty of 12. This finite penalty is a modeling choice, so the planner never prunes a state based on the network.
+
+The standardized 11 inputs capture assignment cost, reachable area, push count, movable crates, filled goals, crate adjacency, wall contacts, reachable crate sides, improving pushes, blocked off-target crates and crate-to-goal connectivity. A 48 → 24 ReLU network uses Adam, early stopping and seed 42. Training stopped at epoch 86. The internal early-stopping split is by example. The external evaluation is by layout.
+
+### 3. Plan and verify
+
+Both greedy best-first planners share legal moves, static dead-square pruning, duplicate suppression, insertion-order tie breaking and a 40-expansion limit. The neural score adds the nonnegative predicted residual to the assignment bound. Neither planner guarantees optimality.
+
+For each test seed 1000–1079 the benchmark takes one farthest solvable state from reverse BFS. The oracle selects the task and supplies the reference answer. The planner receives only the board and initial state. The live generator uses the same procedure, so request latency includes oracle generation.
+
+[test_planner.py](test_planner.py) checks all 200 floor layouts are distinct, reproduces the saved predictions and searches, independently computes optima using cell-level 0–1 BFS, and verifies every successful path including the walk to each pushing position. [test_app.py](test_app.py) exercises the HTTP server. [results.json](results.json) stores the 80 cases and paths. Cell IDs use 8 × row + column with a one-cell wall border.
+
+## Limits
+
+The benchmark covers one synthetic generator, a fixed crate count, known-solvable starts and one training seed. It does not measure real robot navigation, arbitrary warehouse layouts or unsolvable-start detection. Stronger follow-up comparisons would include A* without a tight budget, several model seeds and larger boards. The console binds to loopback for local demos.

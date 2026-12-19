@@ -1,0 +1,74 @@
+"""Independent cell-by-cell verification without reverse moves or heuristic pruning."""
+import json
+import unittest
+from collections import deque
+
+from experiment import ROOT, TRAIN, TEST, case, guided, layout, load_model
+
+
+def exact(row):
+    floor, targets = set(row['floor']), frozenset(row['goals'])
+    initial = (row['player'], frozenset(row['boxes']))
+    queue = deque([(0, initial)])
+    visited = set()
+    while queue:
+        cost, state = queue.popleft()
+        if state in visited:
+            continue
+        visited.add(state)
+        player, boxes = state
+        if boxes == targets:
+            return cost
+        for step in (-8, 8, -1, 1):
+            p = player + step
+            if p not in floor:
+                continue
+            if p not in boxes:
+                queue.appendleft((cost, (p, boxes)))
+            elif p+step in floor and p+step not in boxes:
+                queue.append((cost+1, (p, boxes-{p} | {p+step})))
+
+
+class Audit(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = json.loads((ROOT/'results.json').read_text())['cases']
+
+    def test_split(self):
+        self.assertEqual([r['seed'] for r in self.rows], list(TEST))
+        floors = [tuple(sorted(layout(s).floor)) for s in [*TRAIN, *TEST]]
+        self.assertEqual(len(floors), len(set(floors)))
+
+    def test_reproduce(self):
+        rank = guided(load_model())
+        for r in self.rows:
+            self.assertEqual(r, json.loads(json.dumps(case(r['seed'], rank))))
+
+    def test_optimum(self):
+        for r in self.rows:
+            self.assertEqual(exact(r), r['optimal'], r['seed'])
+
+    def test_replay(self):
+        for r in self.rows:
+            for strategy in ['baseline', 'neural']:
+                path = r[strategy]['path']
+                if path is None:
+                    continue
+                boxes, p = set(r['boxes']), r['player']
+                for src, dest in path:
+                    self.assertIn(src, boxes)
+                    self.assertIn(dest-src, [-1, 1, -8, 8])
+                    free = set(r['floor'])-boxes
+                    self.assertIn(dest, free)
+                    seen, stack = {p}, [p]
+                    while stack:
+                        cell = stack.pop()
+                        for nxt in [cell-1, cell+1, cell+8, cell-8]:
+                            if nxt in free and nxt not in seen:
+                                seen.add(nxt)
+                                stack.append(nxt)
+                    self.assertIn(2*src-dest, seen)
+                    boxes.remove(src)
+                    boxes.add(dest)
+                    p = src
+                self.assertEqual(boxes, set(r['goals']))

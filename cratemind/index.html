@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrateMind • Search laboratory</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:990px;background:#101515;color:#edf4ea;font:16px system-ui;padding:24px}
+header,.bar,.controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid #37423f;padding:0 0 20px;font-weight:750;font-size:21px}
+small,output{font:13px monospace;color:#b8c6c0}h1{letter-spacing:-.055em;font-size:clamp(32px,5vw,56px);margin:26px 0 6px}
+p{color:#b8c6c0;line-height:1.55;margin:8px 0 22px}
+button,select,input{font:inherit;border:1px solid #4a5752;border-radius:9px;color:inherit;padding:10px;background:#1a2221}
+button,select{cursor:pointer}button:hover{border-color:#bbef9f}
+button:disabled{opacity:.4}#play,#fresh{background:#c2f79d;color:#111d13;font-weight:650}
+main{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+article{padding:20px;background:#192120;border-radius:18px;min-width:0;border:1px solid #31413c}
+h2{margin:0;font-size:18px}strong{color:#c2f79d;font-size:21px}
+.grid{margin:20px auto;display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:342px}
+.cell{aspect-ratio:1;background:#33413e;border-radius:4px;display:grid;place-items:center}
+.wall{background:repeating-linear-gradient(135deg,#212c29,#212c29 4px,#273431 4px,#273431 6px)}
+.goal{box-shadow:inset 0 0 0 2px #afff8c}
+.box:after{content:'';width:74%;height:74%;background:#f4b45f;box-shadow:inset 0 -4px #a0692c;border-radius:18%}
+.goal.box:after{background:#b0ef89;box-shadow:inset 0 -4px #6e9d52}
+.player:after{content:'';width:55%;height:55%;background:#9cceff;border-radius:50%}
+#range{flex:1;min-width:90px;accent-color:#b0ef89}
+#status{margin:16px 0}footer{margin-top:25px;border-top:1px solid #37423f;padding-top:18px}
+@media(max-width:660px){body{padding:14px}main{gap:8px}article{padding:8px}.grid{gap:2px;margin:12px 0}h2{font-size:15px}small,output{font-size:12px}.bar{gap:4px}}
+</style>
+<header>◈ CrateMind <small>NEURAL SEARCH / 01</small></header>
+<h1>Can learning save pushes?</h1>
+<p id="summary">Loading the benchmark…</p>
+<div class="controls">
+<select id="filter" aria-label="Benchmark subset"><option value="all">All layouts</option><option value="wins">Neural only</option><option value="losses">Baseline only</option><option value="both">Both solved</option><option value="neither">Neither solved</option></select>
+<select id="layout" aria-label="Layout seed"></select>
+<button id="fresh">Solve a new layout</button>
+</div>
+<div id="status" role="status"></div>
+<main>
+<article><div class="bar"><h2>Assignment baseline</h2><strong id="baseRate"></strong></div>
+<div class="grid" id="baseline"></div><output id="baselineInfo"></output></article>
+<article><div class="bar"><h2>Neural planner</h2><strong id="netRate"></strong></div>
+<div class="grid" id="neural"></div><output id="neuralInfo"></output></article>
+</main>
+<div class="controls"><button id="play">Play</button><button id="reset">Reset</button>
+<input type="range" min="0" value="0" id="range" aria-label="Push number"><output id="step"></output></div>
+<footer><small>BLUE • PUSHER &nbsp; / &nbsp; GOLD • CRATE &nbsp; / &nbsp; GREEN • TARGET</small>
+<p>Each step shows one push. Walking between pushes is omitted. An unsolved board stays at its start. The percentages above each board describe the full benchmark. New layouts use the saved network and do not change those scores.</p></footer>
+<script>
+const $=id=>document.getElementById(id)
+let rows=[],current,timer
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function draw(){
+  const t=Number($('range').value)
+  $('step').textContent='Push '+t+' / '+$('range').max
+  for(const name of ['baseline','neural']){
+    const {path,expanded}=current[name]
+    const boxes=new Set(current.boxes)
+    let player=current.player
+    for(const [from,to] of (path||[]).slice(0,t)){
+      boxes.delete(from);boxes.add(to);player=from
+    }
+    $(name).replaceChildren(...Array.from({length:64},(_,i)=>{
+      const div=document.createElement('div')
+      div.className=['cell',current.floor.includes(i)?'':'wall',current.goals.includes(i)?'goal':'',boxes.has(i)?'box':'',player===i?'player':''].join(' ')
+      return div
+    }))
+    $(name+'Info').textContent=expanded+' expanded · '+(path?path.length+' pushes':'Unsolved')
+  }
+}
+function show(row){
+  stop();current=row
+  $('status').textContent='Layout '+row.seed+' · Exact minimum '+row.optimal+' pushes'
+  $('range').max=Math.max(row.baseline.path?.length||0,row.neural.path?.length||0)
+  $('range').value=0
+  $('play').disabled=Number($('range').max)===0
+  draw()
+}
+function filter(){
+  const subset=rows.filter(r=>{
+    const a=r.baseline.path,b=r.neural.path
+    return ({all:true,wins:!a&&b,losses:a&&!b,both:a&&b,neither:!a&&!b})[$('filter').value]
+  })
+  $('layout').replaceChildren(...subset.map(r=>new Option('Layout '+r.seed,r.seed)))
+  if(subset.length)show(subset[0])
+}
+$('layout').onchange=()=>show(rows.find(r=>r.seed===Number($('layout').value)))
+$('filter').onchange=filter
+$('range').oninput=()=>{stop();draw()}
+$('reset').onclick=()=>{if(current)show(current)}
+$('play').onclick=()=>{
+  if(timer)return stop()
+  if(!current)return
+  const slider=$('range')
+  if(slider.value===slider.max)slider.value=0
+  $('play').textContent='Pause'
+  timer=setInterval(()=>{slider.value=Number(slider.value)+1;draw();if(slider.value===slider.max)stop()},450)
+}
+$('fresh').onclick=async()=>{
+  stop()
+  const seed=2000+Math.floor(Math.random()*998000)
+  $('status').textContent='Solving layout '+seed+'…'
+  const controls=['filter','layout','fresh','reset','play','range']
+  controls.forEach(k=>$(k).disabled=true)
+  try{
+    const response=await fetch('/solve/'+seed)
+    if(!response.ok)throw Error()
+    const row=await response.json()
+    $('layout').replaceChildren(new Option('Live '+seed,seed),...rows.map(r=>new Option('Layout '+r.seed,r.seed)))
+    $('filter').value='all'
+    $('layout').onchange=()=>show(rows.find(r=>r.seed===Number($('layout').value))||row)
+    show(row)
+  }catch{$('status').textContent='Solver unavailable. Start python app.py and reload.'}
+  finally{controls.forEach(k=>$(k).disabled=false);$('play').disabled=!Number($('range').max)}
+}
+async function init(){
+  const data=await (await fetch('/results.json')).json()
+  rows=data.cases
+  const {baseline,neural}=data.summary
+  $('summary').textContent=rows.length+' held-out layouts. Each planner gets '+data.budget+' expansions. The neural planner found '+neural.optimal+' minimum-push solutions versus '+baseline.optimal+' for the baseline.'
+  $('baseRate').textContent=100*baseline.solved/rows.length+'%'
+  $('netRate').textContent=100*neural.solved/rows.length+'%'
+  filter()
+}
+init().catch(()=>{$('status').textContent='Run python app.py to load the console.'})
+</script>
+</html>
