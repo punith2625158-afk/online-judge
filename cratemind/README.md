@@ -1,15 +1,34 @@
 # CrateMind
 
-[Open the live demo](https://cratemind-lab.vercel.app/) · Select **Neural only** and press **Play** for the 16-push solution on layout 1001.
+[Open the live demo](https://cratemind-lab.vercel.app/) · Press **Play** on layout 1004 to see pair search recover a puzzle the neural planner misses.
 
 **Can a neural network identify promising warehouse puzzle moves that a distance heuristic misses?** CrateMind combines supervised learning with graph search. It learns from exact solutions to generated three-crate Sokoban layouts. No LLM, API key or remote inference service is needed.
 
-## Results on 80 held-out layouts
+## Validation on 200 new layouts
+
+| Planner | Solved in 40 expansions | Minimum pushes | Median planner time |
+|---|---:|---:|---:|
+| Assignment | 160 | 146 | 1.38 ms |
+| Neural | 194 | 173 | 13.78 ms |
+| Pair search | 198 | 192 | 20.85 ms |
+| Hybrid | 197 | 191 | 34.57 ms |
+
+The original 80 cases informed development. After defining both new planners, we evaluated seeds 5000–5199 with 200 distinct floor plans disjoint from training and the original benchmark. Run `python compare.py` to regenerate [validation.json](validation.json). Single-run local timings include planner setup and search, excluding model loading, layout generation, exact labeling and network latency. Timing varies with machine load. The one-case difference between pair and hybrid is too small to establish a general winner.
+
+**Pair search** builds three reverse distance tables for two crates on two targets. For each choice of isolated crate, try each possible target for it. Add its single-crate distance to the remaining pair's table distance and take the cheapest assignment. The maximum over the three splits is a lower bound. Any complete plan projects to valid plans for the two disjoint groups after removing the other crates, so their combined minimum cannot exceed the original cost. The tables use only the floor and targets. No three-crate solution labels enter this calculation.
+
+**Hybrid** adds a bounded neural residual below one push to break integer ties. Extra preprocessing is outside the forward expansion budget. The new methods reuse the existing network where applicable. No retraining took place.
+
+**Inspect failures.** Use the buttons below the demo to load 5174 (pair beats hybrid), 5194 (neural alone succeeds), or 5023 (all fail at 40). Increase the limit to examine recovery.
+
+## Original 80 layouts
 
 | Planner | Solved within 40 expansions | Minimum-push solutions | Mean states expanded, including failures |
 | --- | ---: | ---: | ---: |
 | Wall-aware minimum assignment | 62/80 (77.5%) | 55 | 22.05 |
 | Assignment + learned residual | 76/80 (95%) | 66 | 17.52 |
+| Pair search | 79/80 | 79 | 14.70 |
+| Hybrid | 80/80 | 78 | 14.51 |
 
 The neural planner solved 16 cases the baseline missed and lost two the baseline solved. Both solved 60 and both failed two. This is a **17.5 percentage point** gain on this fixed benchmark. Search expansions measure work in the graph. Model inference adds per-node cost, so these results do not establish a wall-clock speedup.
 
@@ -27,7 +46,7 @@ The neural advantage shrinks to four extra solutions at 160 expansions. These ar
 
 Try layout 1001 at 40 expansions. Select **Search heatmap** to see where crates appeared during search, then move the slider. Each square counts the fraction of expanded states containing a crate there. The orange intensity uses a square-root scale. This shows search occupancy, not model attention. Switch back to play the solution.
 
-The planner uses the budget only as a stopping condition. The console truncates deterministic traces recorded at 160 expansions to show smaller budgets immediately. The test suite independently reruns both planners for every layout at each budget and checks the paths, counts and recorded positions. Run `python lab.py` after changing the saved model to regenerate lab.json. Live API results include up to 160 expansions and the full trace for each planner.
+The planner uses the budget only as a stopping condition. The console truncates deterministic traces recorded at 160 expansions to show smaller budgets immediately. The test suite independently reruns all four planners for every layout at each budget and checks the paths, counts and recorded positions. Run `python lab.py` after changing the saved model to regenerate lab.json. Live API results include up to 160 expansions and the full trace for each planner.
 
 ## Run the comparison
 
@@ -39,7 +58,7 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open [the local console](http://127.0.0.1:8090). Choose **Neural only** to see the first win on seed 1001. Choose **Baseline only** to see counterexamples. Scrub the push slider or play the two paths together. **Solve a new layout** runs both planners on a fresh seed outside the benchmark. To reproduce a live case, request a URL such as [/solve/2378](http://127.0.0.1:8090/solve/2378).
+Open [the local console](http://127.0.0.1:8090). Use the planner menus and the **Left only** and **Right only** filters to examine disagreements. Scrub the push slider or play the two paths together. **Solve a new layout** runs all four planners on a fresh seed outside the benchmark. To reproduce a live case, request a URL such as [/solve/2378](http://127.0.0.1:8090/solve/2378).
 
 ## Reproduce the experiment
 
@@ -64,7 +83,7 @@ The standardized 11 inputs capture assignment cost, reachable area, push count, 
 
 ### 3. Plan and verify
 
-Both greedy best-first planners share legal moves, static dead-square pruning, duplicate suppression, insertion-order tie breaking and a 40-expansion limit. The neural score adds the nonnegative predicted residual to the assignment bound. Neither planner guarantees optimality.
+All four greedy best-first planners share legal moves, static dead-square pruning, duplicate suppression, insertion-order tie breaking and a 40-expansion limit. The neural score adds the nonnegative predicted residual to the assignment bound. No planner guarantees optimality.
 
 For each test seed 1000–1079 the benchmark takes one farthest solvable state from reverse BFS. The oracle selects the task and supplies the reference answer. The planner receives only the board and initial state. The live generator uses the same procedure, so request latency includes oracle generation.
 

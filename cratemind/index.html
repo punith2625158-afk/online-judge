@@ -55,6 +55,14 @@ body{padding:12px}.controls{gap:6px}select,button,#fresh{font-size:14px;padding:
 #budgets small{width:100%}article{padding:8px}strong{font-size:17px}
 .grid{gap:2px}h2{font-size:14px}output{font-size:11px}#step{font-size:12px}
 }
+
+article select{max-width:100%;font-weight:bold;background:#111a19;color:white}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+th,td{text-align:right;border-bottom:1px solid #37423f;padding:10px 4px}
+th:first-child,td:first-child{text-align:left}
+#cases{display:flex;flex-wrap:wrap;gap:8px}
+#cases button{font-size:13px}
+@media(max-width:630px){article select{flex:auto;width:100%;padding:7px 2px;font-size:13px}table{font-size:12px}}
 </style>
 <header>◈ CrateMind <a href="https://github.com/punith2625158-afk/online-judge/tree/cratemind/cratemind">Source &amp; methods ↗</a></header>
 <h1>How far can each planner get?</h1>
@@ -68,22 +76,44 @@ body{padding:12px}.controls{gap:6px}select,button,#fresh{font-size:14px;padding:
 <div id="compare" class="bar"><div id="status" role="status"></div>
 <button id="mode" aria-pressed="false">Search heatmap</button></div>
 <main>
-<article><div class="bar"><h2>Assignment baseline</h2><strong id="baseRate"></strong></div>
+<article><div class="bar"><select id="left" aria-label="Left planner"></select><strong id="baseRate"></strong></div>
 <div class="grid" id="baseline"></div><div class="meter"><div id="baselineMeter"></div></div><output id="baselineInfo"></output></article>
-<article><div class="bar"><h2>Neural planner</h2><strong id="netRate"></strong></div>
+<article><div class="bar"><select id="right" aria-label="Right planner"></select><strong id="netRate"></strong></div>
 <div class="grid" id="neural"></div><div class="meter"><div id="neuralMeter"></div></div><output id="neuralInfo"></output></article>
 </main>
 <div class="controls"><button id="play" disabled>Play</button><button id="reset">Reset</button>
 <input type="range" min="0" value="0" id="range" aria-label="Replay step"><output id="step"></output></div>
 <div id="legend"></div>
-<footer><small>ABOUT THIS EXPERIMENT</small>
-<p>Each expansion examines one configuration and its possible pushes. The baseline estimates crate travel to targets. A neural network trained on 30,652 examples adjusts that estimate. Both use the same legal moves and search limit.</p>
+<footer><small>INDEPENDENT CHECK · 200 NEW PUZZLES · FIXED LIMIT OF 40</small>
+<table><thead><tr><th>Planner</th><th>Solved</th><th>Optimal</th><th>Median time</th></tr></thead>
+<tbody><tr><td>Assignment</td><td>160</td><td>146</td><td>1.38 ms</td></tr>
+<tr><td>Neural</td><td>194</td><td>173</td><td>13.78 ms</td></tr>
+<tr><td>Pair search</td><td>198</td><td>192</td><td>20.85 ms</td></tr>
+<tr><td>Hybrid</td><td>197</td><td>191</td><td>34.57 ms</td></tr></tbody></table>
+<p>Pair search solved the most new puzzles. Its extra preparation costs time. Timings include planner setup and search on one test machine, excluding puzzle generation. These results stay fixed when you change the replay limit above.</p>
+<div id="cases"><button data-seed="5174">Pair wins · 5174</button><button data-seed="5194">Neural wins · 5194</button><button data-seed="5023">All fail · 5023</button></div>
+<p>These examples load at 40 expansions. Try raising the limit to see which planners recover.</p>
+<small>HOW IT WORKS</small>
+<p>Each expansion examines one configuration and its possible pushes. The baseline estimates crate travel to targets. A neural network trained on 30,652 examples adjusts that estimate. Pair search solves smaller two-crate puzzles to account for crates blocking each other. Hybrid uses the neural estimate to break ties between pair scores. The expansion limit covers the forward search only.</p>
 <p>Percentages show solve rates on all 80 held-out synthetic layouts. The bars show how much of the limit each planner used on this layout. Live layouts run the trained network separately and never change benchmark scores.</p></footer>
 <script>
 const $=id=>document.getElementById(id)
 const names=['baseline','neural'], limits=[16,24,40,80,160]
 let rows=[],current,live,timer,limit=40,heat=false
-const result=(r,k)=>r[k].expanded<=limit?r[k].path:null
+const labelsByKey={baseline:'Assignment',neural:'Neural',pair:'Pair search',hybrid:'Hybrid'}
+const dataFor=(r,k)=>r[$(k==='baseline'?'left':'right').value]
+const result=(r,k)=>dataFor(r,k).expanded<=limit?dataFor(r,k).path:null
+for(const side of ['left','right']){
+  const menu=$(side)
+  for(const [key,title] of Object.entries(labelsByKey))menu.add(new Option(title,key))
+  menu.value=side==='left'?'neural':'pair'
+  menu.onchange=()=>{
+    const other=$(side==='left'?'right':'left')
+    if(menu.value===other.value)other.value=menu.dataset.previous
+    $('filter').value='all'
+    update(current.seed)
+  }
+}
 const category=r=>result(r,'baseline')?(result(r,'neural')?'both':'losses'):(result(r,'neural')?'wins':'neither')
 function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
 function draw(){
@@ -91,11 +121,11 @@ function draw(){
   const t=Number($('range').value)
   $('step').textContent=(heat?'State ':'Push ')+t+' / '+$('range').max
   for(const name of names){
-    const path=result(current,name), n=Math.min(limit,current[name].expanded)
+    const path=result(current,name), n=Math.min(limit,dataFor(current,name).expanded)
     const boxes=new Set(current.boxes), counts=new Array(64).fill(0)
     let player=current.player
     if(heat){
-      for(const cells of current[name].trace.slice(0,Math.min(n,t)))for(const i of cells)counts[i]++
+      for(const cells of dataFor(current,name).trace.slice(0,Math.min(n,t)))for(const i of cells)counts[i]++
     }else for(const [from,to] of (path||[]).slice(0,t)){
       boxes.delete(from);boxes.add(to);player=from
     }
@@ -116,7 +146,7 @@ function show(row){
   if(!row)return
   stop();current=row
   $('status').textContent='Layout '+row.seed+' · Minimum '+row.optimal+' pushes'
-  const max=Math.max(...names.map(k=>heat?Math.min(row[k].expanded,limit):result(row,k)?.length||0))
+  const max=Math.max(...names.map(k=>heat?Math.min(dataFor(row,k).expanded,limit):result(row,k)?.length||0))
   $('range').max=max
   $('range').value=heat?max:0
   $('play').disabled=!max
@@ -126,7 +156,7 @@ function show(row){
   draw()
 }
 function update(seed){
-  const labels={all:'All layouts',wins:'Neural only',losses:'Baseline only',both:'Both solved',neither:'Neither solved'}
+  const labels={all:'All layouts',wins:'Right only',losses:'Left only',both:'Both solved',neither:'Neither solved'}
   const selected=$('filter').value||'all'
   $('filter').replaceChildren(...Object.entries(labels).map(([k,label])=>{
     const n=rows.filter(r=>k==='all'||category(r)===k).length
@@ -140,7 +170,8 @@ function update(seed){
   const row=subset.find(r=>r.seed===seed)||subset[0]
   $('layout').value=row.seed
   const [a,b]=names.map(k=>rows.filter(r=>result(r,k)).length)
-  $('summary').textContent='With '+limit+' expansions per layout, the neural planner solves '+b+' of 80 puzzles. The baseline solves '+a+'.'
+  for(const side of ['left','right'])$(side).dataset.previous=$(side).value
+  $('summary').textContent=labelsByKey[$('left').value]+' solves '+a+' of 80 layouts. '+labelsByKey[$('right').value]+' solves '+b+' with the same '+limit+'-expansion limit.'
   $('baseRate').textContent=100*a/80+'%'
   $('netRate').textContent=100*b/80+'%'
   for(const btn of $('budgets').querySelectorAll('button'))btn.setAttribute('aria-pressed',Number(btn.textContent)===limit)
@@ -158,21 +189,31 @@ $('play').onclick=()=>{
   $('play').textContent='Pause'
   timer=setInterval(()=>{slider.value=Number(slider.value)+1;draw();if(slider.value===slider.max)stop()},heat?100:450)
 }
-$('fresh').onclick=async()=>{
+async function fresh(seed){
   stop()
-  const seed=2000+Math.floor(Math.random()*998000)
+
   $('status').textContent='Solving layout '+seed+'…'
   const controls=[...document.querySelectorAll('button,select,input')]
   controls.forEach(k=>k.disabled=true)
   try{
     const response=await fetch('/api/solve?seed='+seed,{signal:AbortSignal.timeout(20000)})
     if(!response.ok)throw Error()
-    live=await response.json()
+    const data=await response.json()
+    if(!data.hybrid)throw Error()
+    live=data
+    if(seed>=5000&&seed<5200){
+      limit=40
+      $('left').value=seed===5194?'neural':'pair'
+      $('right').value='hybrid'
+      heat=seed===5023
+    }
     $('filter').value='all'
     update(seed)
   }catch{$('status').textContent='Solver unavailable. Please retry.'}
   finally{controls.forEach(k=>k.disabled=false);$('play').disabled=!Number($('range').max)}
 }
+$('fresh').onclick=()=>fresh(5200+Math.floor(Math.random()*994800))
+for(const btn of $('cases').children)btn.onclick=()=>fresh(Number(btn.dataset.seed))
 async function init(){
   rows=await (await fetch('/lab.json')).json()
   for(const n of limits){
@@ -181,7 +222,7 @@ async function init(){
     $('budgets').append(btn)
   }
   $('fresh').disabled=false
-  update(1001)
+  update(1004)
 }
 init().catch(()=>{$('status').textContent='Benchmark unavailable. Reload to retry.'})
 </script>

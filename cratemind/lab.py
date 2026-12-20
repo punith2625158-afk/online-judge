@@ -16,5 +16,5 @@ if __name__ == '__main__':
     rows = [run(seed, 160, True) for seed in range(1000, 1080)]
     for limit in BUDGETS:
         print(limit, [sum(cutoff(r[k], limit)['path'] is not None for r in rows)
-                      for k in ('baseline', 'neural')])
+                      for k in ('baseline', 'neural', 'pair', 'hybrid')])
     (ROOT/'lab.json').write_text(json.dumps(rows, separators=(',', ':'))+'\n')

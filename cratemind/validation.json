@@ -1,0 +1,4802 @@
+[
+ {
+  "seed": 5000,
+  "optimal": 14,
+  "baseline": {
+   "pushes": 14,
+   "expanded": 27,
+   "ms": 3.228
+  },
+  "neural": {
+   "pushes": 14,
+   "expanded": 17,
+   "ms": 13.893
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 10.838
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 18.32
+  }
+ },
+ {
+  "seed": 5001,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 16,
+   "ms": 1.428
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 10.285
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 13,
+   "ms": 19.733
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 13,
+   "ms": 32.97
+  }
+ },
+ {
+  "seed": 5002,
+  "optimal": 19,
+  "baseline": {
+   "pushes": 19,
+   "expanded": 24,
+   "ms": 1.668
+  },
+  "neural": {
+   "pushes": 19,
+   "expanded": 20,
+   "ms": 12.885
+  },
+  "pair": {
+   "pushes": 19,
+   "expanded": 19,
+   "ms": 31.459
+  },
+  "hybrid": {
+   "pushes": 19,
+   "expanded": 19,
+   "ms": 59.072
+  }
+ },
+ {
+  "seed": 5003,
+  "optimal": 11,
+  "baseline": {
+   "pushes": 11,
+   "expanded": 15,
+   "ms": 1.445
+  },
+  "neural": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 53.079
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 18.19
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 34.29
+  }
+ },
+ {
+  "seed": 5004,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 22,
+   "ms": 0.952
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 26,
+   "ms": 10.128
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 26,
+   "ms": 22.224
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 26,
+   "ms": 28.636
+  }
+ },
+ {
+  "seed": 5005,
+  "optimal": 16,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 1.763
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 18,
+   "ms": 13.508
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 17,
+   "ms": 25.57
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 40.009
+  }
+ },
+ {
+  "seed": 5006,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 1.862
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 10.748
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 13,
+   "ms": 57.932
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 57.949
+  }
+ },
+ {
+  "seed": 5007,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 17,
+   "ms": 0.665
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 17,
+   "ms": 10.003
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 19.73
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 24.05
+  }
+ },
+ {
+  "seed": 5008,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 17,
+   "ms": 0.823
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 14.122
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 8.913
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 23.838
+  }
+ },
+ {
+  "seed": 5009,
+  "optimal": 10,
+  "baseline": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 1.336
+  },
+  "neural": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 6.553
+  },
+  "pair": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 8.789
+  },
+  "hybrid": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 13.964
+  }
+ },
+ {
+  "seed": 5010,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 0.845
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 8.127
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 10.869
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 19.918
+  }
+ },
+ {
+  "seed": 5011,
+  "optimal": 11,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 1.76
+  },
+  "neural": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 10.705
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 27.532
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 36.488
+  }
+ },
+ {
+  "seed": 5012,
+  "optimal": 11,
+  "baseline": {
+   "pushes": 11,
+   "expanded": 13,
+   "ms": 0.736
+  },
+  "neural": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 12.306
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 13,
+   "ms": 29.074
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 12,
+   "ms": 48.49
+  }
+ },
+ {
+  "seed": 5013,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 13,
+   "expanded": 22,
+   "ms": 1.833
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 16,
+   "ms": 18.434
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 28.451
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 39.801
+  }
+ },
+ {
+  "seed": 5014,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 0.861
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 7.773
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 16.699
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 21.897
+  }
+ },
+ {
+  "seed": 5015,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 0.998
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 19.081
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 27.77
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 60.688
+  }
+ },
+ {
+  "seed": 5016,
+  "optimal": 14,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.295
+  },
+  "neural": {
+   "pushes": 14,
+   "expanded": 32,
+   "ms": 17.908
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 32,
+   "ms": 17.241
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 27,
+   "ms": 23.433
+  }
+ },
+ {
+  "seed": 5017,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 0.643
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 6.211
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 14.423
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 18.26
+  }
+ },
+ {
+  "seed": 5018,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 1.396
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 10.909
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 19.713
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 27.602
+  }
+ },
+ {
+  "seed": 5019,
+  "optimal": 11,
+  "baseline": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 0.982
+  },
+  "neural": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 9.697
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 15.541
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 25.574
+  }
+ },
+ {
+  "seed": 5020,
+  "optimal": 18,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 3.087
+  },
+  "neural": {
+   "pushes": 18,
+   "expanded": 24,
+   "ms": 17.229
+  },
+  "pair": {
+   "pushes": 18,
+   "expanded": 18,
+   "ms": 26.546
+  },
+  "hybrid": {
+   "pushes": 18,
+   "expanded": 18,
+   "ms": 47.265
+  }
+ },
+ {
+  "seed": 5021,
+  "optimal": 14,
+  "baseline": {
+   "pushes": 14,
+   "expanded": 26,
+   "ms": 1.931
+  },
+  "neural": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 10.968
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 15,
+   "ms": 18.027
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 15,
+   "ms": 25.65
+  }
+ },
+ {
+  "seed": 5022,
+  "optimal": 11,
+  "baseline": {
+   "pushes": 11,
+   "expanded": 12,
+   "ms": 0.56
+  },
+  "neural": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 5.793
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 4.681
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 10.578
+  }
+ },
+ {
+  "seed": 5023,
+  "optimal": 16,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 3.426
+  },
+  "neural": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 19.467
+  },
+  "pair": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 20.83
+  },
+  "hybrid": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 38.377
+  }
+ },
+ {
+  "seed": 5024,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 1.556
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 11.497
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 24.186
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 32.502
+  }
+ },
+ {
+  "seed": 5025,
+  "optimal": 11,
+  "baseline": {
+   "pushes": 11,
+   "expanded": 12,
+   "ms": 0.457
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 14,
+   "ms": 6.813
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 13,
+   "ms": 15.697
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 25.042
+  }
+ },
+ {
+  "seed": 5026,
+  "optimal": 16,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 1.82
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 17,
+   "ms": 11.465
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 18,
+   "ms": 15.939
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 21.329
+  }
+ },
+ {
+  "seed": 5027,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 21,
+   "ms": 0.766
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 28,
+   "ms": 14.735
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 14.941
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 26.325
+  }
+ },
+ {
+  "seed": 5028,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 21,
+   "ms": 1.472
+  },
+  "neural": {
+   "pushes": 20,
+   "expanded": 30,
+   "ms": 21.452
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 20,
+   "ms": 22.891
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 19,
+   "ms": 34.963
+  }
+ },
+ {
+  "seed": 5029,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 20,
+   "ms": 0.964
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 13.907
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 17,
+   "ms": 23.307
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 34.922
+  }
+ },
+ {
+  "seed": 5030,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 0.514
+  },
+  "neural": {
+   "pushes": 14,
+   "expanded": 15,
+   "ms": 8.271
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 8.236
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 23,
+   "ms": 17.926
+  }
+ },
+ {
+  "seed": 5031,
+  "optimal": 17,
+  "baseline": {
+   "pushes": 17,
+   "expanded": 35,
+   "ms": 2.075
+  },
+  "neural": {
+   "pushes": 17,
+   "expanded": 25,
+   "ms": 16.992
+  },
+  "pair": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 19.354
+  },
+  "hybrid": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 34.728
+  }
+ },
+ {
+  "seed": 5032,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 27,
+   "ms": 1.101
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 20,
+   "ms": 13.469
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 17.863
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 32.785
+  }
+ },
+ {
+  "seed": 5033,
+  "optimal": 11,
+  "baseline": {
+   "pushes": 11,
+   "expanded": 12,
+   "ms": 1.001
+  },
+  "neural": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 8.304
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 12,
+   "ms": 14.989
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 26.169
+  }
+ },
+ {
+  "seed": 5034,
+  "optimal": 20,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.76
+  },
+  "neural": {
+   "pushes": 20,
+   "expanded": 25,
+   "ms": 18.349
+  },
+  "pair": {
+   "pushes": 20,
+   "expanded": 20,
+   "ms": 27.997
+  },
+  "hybrid": {
+   "pushes": 22,
+   "expanded": 22,
+   "ms": 50.296
+  }
+ },
+ {
+  "seed": 5035,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 13,
+   "expanded": 18,
+   "ms": 2.048
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 14,
+   "ms": 10.805
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 13.016
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 34.482
+  }
+ },
+ {
+  "seed": 5036,
+  "optimal": 10,
+  "baseline": {
+   "pushes": 10,
+   "expanded": 18,
+   "ms": 1.461
+  },
+  "neural": {
+   "pushes": 10,
+   "expanded": 14,
+   "ms": 15.06
+  },
+  "pair": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 18.742
+  },
+  "hybrid": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 34.511
+  }
+ },
+ {
+  "seed": 5037,
+  "optimal": 14,
+  "baseline": {
+   "pushes": 18,
+   "expanded": 35,
+   "ms": 4.731
+  },
+  "neural": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 31.204
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 16,
+   "ms": 25.083
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 16,
+   "ms": 57.86
+  }
+ },
+ {
+  "seed": 5038,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 1.129
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 10.753
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 23.022
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 33.537
+  }
+ },
+ {
+  "seed": 5039,
+  "optimal": 17,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 1.463
+  },
+  "neural": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 12.99
+  },
+  "pair": {
+   "pushes": 17,
+   "expanded": 22,
+   "ms": 32.116
+  },
+  "hybrid": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 39.783
+  }
+ },
+ {
+  "seed": 5040,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 24,
+   "ms": 1.528
+  },
+  "neural": {
+   "pushes": 18,
+   "expanded": 18,
+   "ms": 12.103
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 32.312
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 49.576
+  }
+ },
+ {
+  "seed": 5041,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 21,
+   "ms": 1.217
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 18,
+   "ms": 14.844
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 20,
+   "ms": 29.586
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 20,
+   "ms": 40.71
+  }
+ },
+ {
+  "seed": 5042,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 0.903
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 12.162
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 21.157
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 28.297
+  }
+ },
+ {
+  "seed": 5043,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 13,
+   "ms": 0.936
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 9.072
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 17.013
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 24.141
+  }
+ },
+ {
+  "seed": 5044,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 13,
+   "expanded": 28,
+   "ms": 1.294
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 16,
+   "ms": 7.639
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 12.107
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 25.66
+  }
+ },
+ {
+  "seed": 5045,
+  "optimal": 18,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 1.874
+  },
+  "neural": {
+   "pushes": 18,
+   "expanded": 20,
+   "ms": 19.918
+  },
+  "pair": {
+   "pushes": 20,
+   "expanded": 29,
+   "ms": 32.418
+  },
+  "hybrid": {
+   "pushes": 18,
+   "expanded": 19,
+   "ms": 36.075
+  }
+ },
+ {
+  "seed": 5046,
+  "optimal": 14,
+  "baseline": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 0.759
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 21,
+   "ms": 17.312
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 28.11
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 35.316
+  }
+ },
+ {
+  "seed": 5047,
+  "optimal": 16,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.088
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 35,
+   "ms": 25.561
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 23.556
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 36.384
+  }
+ },
+ {
+  "seed": 5048,
+  "optimal": 11,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 16,
+   "ms": 1.259
+  },
+  "neural": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 9.955
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 18.237
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 28.909
+  }
+ },
+ {
+  "seed": 5049,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 0.563
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 4.602
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 7.505
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 12.091
+  }
+ },
+ {
+  "seed": 5050,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 1.022
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 25,
+   "ms": 19.64
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 39.216
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 47.924
+  }
+ },
+ {
+  "seed": 5051,
+  "optimal": 14,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 3.768
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 37,
+   "ms": 25.128
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 24.061
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 37.414
+  }
+ },
+ {
+  "seed": 5052,
+  "optimal": 17,
+  "baseline": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 1.16
+  },
+  "neural": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 10.943
+  },
+  "pair": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 24.235
+  },
+  "hybrid": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 33.389
+  }
+ },
+ {
+  "seed": 5053,
+  "optimal": 9,
+  "baseline": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 0.676
+  },
+  "neural": {
+   "pushes": 9,
+   "expanded": 22,
+   "ms": 16.625
+  },
+  "pair": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 8.888
+  },
+  "hybrid": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 17.668
+  }
+ },
+ {
+  "seed": 5054,
+  "optimal": 11,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.746
+  },
+  "neural": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 11.35
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 12.53
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 21.798
+  }
+ },
+ {
+  "seed": 5055,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 3.73
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 16.316
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 21.333
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 32.245
+  }
+ },
+ {
+  "seed": 5056,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 1.3
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 12.408
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 15.957
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 21.962
+  }
+ },
+ {
+  "seed": 5057,
+  "optimal": 10,
+  "baseline": {
+   "pushes": 10,
+   "expanded": 15,
+   "ms": 0.627
+  },
+  "neural": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 8.351
+  },
+  "pair": {
+   "pushes": 10,
+   "expanded": 15,
+   "ms": 9.761
+  },
+  "hybrid": {
+   "pushes": 10,
+   "expanded": 14,
+   "ms": 18.853
+  }
+ },
+ {
+  "seed": 5058,
+  "optimal": 22,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.288
+  },
+  "neural": {
+   "pushes": 22,
+   "expanded": 33,
+   "ms": 31.556
+  },
+  "pair": {
+   "pushes": 22,
+   "expanded": 23,
+   "ms": 33.582
+  },
+  "hybrid": {
+   "pushes": 22,
+   "expanded": 23,
+   "ms": 51.532
+  }
+ },
+ {
+  "seed": 5059,
+  "optimal": 12,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.253
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 13.322
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 14,
+   "ms": 16.587
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 27.272
+  }
+ },
+ {
+  "seed": 5060,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 13,
+   "ms": 0.749
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 7.942
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 10.651
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 17.596
+  }
+ },
+ {
+  "seed": 5061,
+  "optimal": 15,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.092
+  },
+  "neural": {
+   "pushes": 17,
+   "expanded": 28,
+   "ms": 23.464
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 17,
+   "ms": 25.819
+  },
+  "hybrid": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 35.014
+  }
+ },
+ {
+  "seed": 5062,
+  "optimal": 9,
+  "baseline": {
+   "pushes": 9,
+   "expanded": 10,
+   "ms": 1.054
+  },
+  "neural": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 21.474
+  },
+  "pair": {
+   "pushes": 9,
+   "expanded": 10,
+   "ms": 22.803
+  },
+  "hybrid": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 41.078
+  }
+ },
+ {
+  "seed": 5063,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 1.097
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 16.634
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 31.954
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 32.044
+  }
+ },
+ {
+  "seed": 5064,
+  "optimal": 4,
+  "baseline": {
+   "pushes": 4,
+   "expanded": 4,
+   "ms": 0.215
+  },
+  "neural": {
+   "pushes": 4,
+   "expanded": 4,
+   "ms": 1.435
+  },
+  "pair": {
+   "pushes": 4,
+   "expanded": 4,
+   "ms": 2.276
+  },
+  "hybrid": {
+   "pushes": 4,
+   "expanded": 4,
+   "ms": 3.551
+  }
+ },
+ {
+  "seed": 5065,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 30,
+   "ms": 1.378
+  },
+  "neural": {
+   "pushes": 17,
+   "expanded": 20,
+   "ms": 13.196
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 14.542
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 48.197
+  }
+ },
+ {
+  "seed": 5066,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 1.059
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 13,
+   "ms": 9.333
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 25.558
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 36.272
+  }
+ },
+ {
+  "seed": 5067,
+  "optimal": 10,
+  "baseline": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 0.731
+  },
+  "neural": {
+   "pushes": 10,
+   "expanded": 11,
+   "ms": 7.875
+  },
+  "pair": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 6.99
+  },
+  "hybrid": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 14.602
+  }
+ },
+ {
+  "seed": 5068,
+  "optimal": 7,
+  "baseline": {
+   "pushes": 7,
+   "expanded": 7,
+   "ms": 0.869
+  },
+  "neural": {
+   "pushes": 7,
+   "expanded": 7,
+   "ms": 5.526
+  },
+  "pair": {
+   "pushes": 7,
+   "expanded": 7,
+   "ms": 4.158
+  },
+  "hybrid": {
+   "pushes": 7,
+   "expanded": 7,
+   "ms": 6.246
+  }
+ },
+ {
+  "seed": 5069,
+  "optimal": 9,
+  "baseline": {
+   "pushes": 9,
+   "expanded": 12,
+   "ms": 0.537
+  },
+  "neural": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 5.587
+  },
+  "pair": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 11.793
+  },
+  "hybrid": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 17.874
+  }
+ },
+ {
+  "seed": 5070,
+  "optimal": 14,
+  "baseline": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 0.65
+  },
+  "neural": {
+   "pushes": 14,
+   "expanded": 15,
+   "ms": 9.666
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 15.533
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 19.646
+  }
+ },
+ {
+  "seed": 5071,
+  "optimal": 18,
+  "baseline": {
+   "pushes": 18,
+   "expanded": 23,
+   "ms": 2.796
+  },
+  "neural": {
+   "pushes": 18,
+   "expanded": 18,
+   "ms": 15.643
+  },
+  "pair": {
+   "pushes": 18,
+   "expanded": 18,
+   "ms": 29.363
+  },
+  "hybrid": {
+   "pushes": 18,
+   "expanded": 18,
+   "ms": 55.93
+  }
+ },
+ {
+  "seed": 5072,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 18,
+   "ms": 0.742
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 14,
+   "ms": 14.721
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 14,
+   "ms": 15.269
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 14,
+   "ms": 22.939
+  }
+ },
+ {
+  "seed": 5073,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 1.546
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 16.209
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 32.438
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 58.949
+  }
+ },
+ {
+  "seed": 5074,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 13,
+   "expanded": 15,
+   "ms": 1.905
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 32.983
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 43.361
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 44.102
+  }
+ },
+ {
+  "seed": 5075,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 1.117
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 16,
+   "ms": 15.304
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 15.258
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 38.262
+  }
+ },
+ {
+  "seed": 5076,
+  "optimal": 10,
+  "baseline": {
+   "pushes": 10,
+   "expanded": 12,
+   "ms": 0.604
+  },
+  "neural": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 11.368
+  },
+  "pair": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 17.023
+  },
+  "hybrid": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 26.578
+  }
+ },
+ {
+  "seed": 5077,
+  "optimal": 9,
+  "baseline": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 0.554
+  },
+  "neural": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 11.562
+  },
+  "pair": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 13.275
+  },
+  "hybrid": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 24.693
+  }
+ },
+ {
+  "seed": 5078,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 1.012
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 16.704
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 23.87
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 68.538
+  }
+ },
+ {
+  "seed": 5079,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 20,
+   "expanded": 30,
+   "ms": 2.932
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 18,
+   "ms": 14.506
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 19,
+   "ms": 28.537
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 18,
+   "ms": 41.636
+  }
+ },
+ {
+  "seed": 5080,
+  "optimal": 14,
+  "baseline": {
+   "pushes": 14,
+   "expanded": 18,
+   "ms": 1.503
+  },
+  "neural": {
+   "pushes": 14,
+   "expanded": 16,
+   "ms": 12.893
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 15.362
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 26.008
+  }
+ },
+ {
+  "seed": 5081,
+  "optimal": 14,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.765
+  },
+  "neural": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 18.244
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 26.746
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 42.019
+  }
+ },
+ {
+  "seed": 5082,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 13,
+   "expanded": 16,
+   "ms": 1.739
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 14,
+   "ms": 15.836
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 27.124
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 40.469
+  }
+ },
+ {
+  "seed": 5083,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 13,
+   "ms": 1.032
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 9.644
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 14.399
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 26.082
+  }
+ },
+ {
+  "seed": 5084,
+  "optimal": 21,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.329
+  },
+  "neural": {
+   "pushes": 21,
+   "expanded": 21,
+   "ms": 25.085
+  },
+  "pair": {
+   "pushes": 21,
+   "expanded": 21,
+   "ms": 28.145
+  },
+  "hybrid": {
+   "pushes": 21,
+   "expanded": 21,
+   "ms": 43.841
+  }
+ },
+ {
+  "seed": 5085,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 16,
+   "ms": 0.908
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 18,
+   "ms": 11.754
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 21.908
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 40.565
+  }
+ },
+ {
+  "seed": 5086,
+  "optimal": 14,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 18,
+   "ms": 1.104
+  },
+  "neural": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 14.399
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 18.092
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 38.703
+  }
+ },
+ {
+  "seed": 5087,
+  "optimal": 11,
+  "baseline": {
+   "pushes": 11,
+   "expanded": 24,
+   "ms": 1.588
+  },
+  "neural": {
+   "pushes": 11,
+   "expanded": 20,
+   "ms": 20.306
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 13.395
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 19.196
+  }
+ },
+ {
+  "seed": 5088,
+  "optimal": 14,
+  "baseline": {
+   "pushes": 14,
+   "expanded": 15,
+   "ms": 1.057
+  },
+  "neural": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 11.672
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 14.471
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 19.741
+  }
+ },
+ {
+  "seed": 5089,
+  "optimal": 9,
+  "baseline": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 0.589
+  },
+  "neural": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 6.136
+  },
+  "pair": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 10.454
+  },
+  "hybrid": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 16.511
+  }
+ },
+ {
+  "seed": 5090,
+  "optimal": 11,
+  "baseline": {
+   "pushes": 11,
+   "expanded": 12,
+   "ms": 0.613
+  },
+  "neural": {
+   "pushes": 11,
+   "expanded": 12,
+   "ms": 5.772
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 12,
+   "ms": 7.459
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 13.211
+  }
+ },
+ {
+  "seed": 5091,
+  "optimal": 14,
+  "baseline": {
+   "pushes": 14,
+   "expanded": 37,
+   "ms": 1.542
+  },
+  "neural": {
+   "pushes": 14,
+   "expanded": 24,
+   "ms": 10.871
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 26.457
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 41.261
+  }
+ },
+ {
+  "seed": 5092,
+  "optimal": 10,
+  "baseline": {
+   "pushes": 10,
+   "expanded": 11,
+   "ms": 0.641
+  },
+  "neural": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 9.866
+  },
+  "pair": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 17.001
+  },
+  "hybrid": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 20.723
+  }
+ },
+ {
+  "seed": 5093,
+  "optimal": 11,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.061
+  },
+  "neural": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 10.882
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 19.521
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 32.145
+  }
+ },
+ {
+  "seed": 5094,
+  "optimal": 22,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 3.394
+  },
+  "neural": {
+   "pushes": 24,
+   "expanded": 24,
+   "ms": 24.353
+  },
+  "pair": {
+   "pushes": 22,
+   "expanded": 22,
+   "ms": 31.168
+  },
+  "hybrid": {
+   "pushes": 22,
+   "expanded": 22,
+   "ms": 56.299
+  }
+ },
+ {
+  "seed": 5095,
+  "optimal": 14,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.521
+  },
+  "neural": {
+   "pushes": 14,
+   "expanded": 20,
+   "ms": 16.452
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 44.495
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 55.695
+  }
+ },
+ {
+  "seed": 5096,
+  "optimal": 10,
+  "baseline": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 1.78
+  },
+  "neural": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 9.967
+  },
+  "pair": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 10.462
+  },
+  "hybrid": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 15.913
+  }
+ },
+ {
+  "seed": 5097,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 19,
+   "ms": 1.993
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 12.978
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 26.318
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 36.961
+  }
+ },
+ {
+  "seed": 5098,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 16,
+   "ms": 0.834
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 22,
+   "ms": 11.883
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 16.854
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 34.471
+  }
+ },
+ {
+  "seed": 5099,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 1.305
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 13.596
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 57.622
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 54.546
+  }
+ },
+ {
+  "seed": 5100,
+  "optimal": 7,
+  "baseline": {
+   "pushes": 7,
+   "expanded": 7,
+   "ms": 0.36
+  },
+  "neural": {
+   "pushes": 7,
+   "expanded": 7,
+   "ms": 5.914
+  },
+  "pair": {
+   "pushes": 7,
+   "expanded": 7,
+   "ms": 7.504
+  },
+  "hybrid": {
+   "pushes": 7,
+   "expanded": 7,
+   "ms": 11.19
+  }
+ },
+ {
+  "seed": 5101,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 24,
+   "ms": 3.814
+  },
+  "neural": {
+   "pushes": 17,
+   "expanded": 32,
+   "ms": 30.502
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 27,
+   "ms": 35.532
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 48.964
+  }
+ },
+ {
+  "seed": 5102,
+  "optimal": 10,
+  "baseline": {
+   "pushes": 10,
+   "expanded": 12,
+   "ms": 1.132
+  },
+  "neural": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 6.574
+  },
+  "pair": {
+   "pushes": 10,
+   "expanded": 12,
+   "ms": 23.27
+  },
+  "hybrid": {
+   "pushes": 10,
+   "expanded": 11,
+   "ms": 45.416
+  }
+ },
+ {
+  "seed": 5103,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 13,
+   "expanded": 20,
+   "ms": 1.512
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 14,
+   "ms": 12.745
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 14.214
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 38.14
+  }
+ },
+ {
+  "seed": 5104,
+  "optimal": 9,
+  "baseline": {
+   "pushes": 9,
+   "expanded": 10,
+   "ms": 0.551
+  },
+  "neural": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 9.407
+  },
+  "pair": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 10.484
+  },
+  "hybrid": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 17.666
+  }
+ },
+ {
+  "seed": 5105,
+  "optimal": 16,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 1.249
+  },
+  "neural": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 11.427
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 16.77
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 18,
+   "ms": 28.595
+  }
+ },
+ {
+  "seed": 5106,
+  "optimal": 9,
+  "baseline": {
+   "pushes": 9,
+   "expanded": 12,
+   "ms": 1.279
+  },
+  "neural": {
+   "pushes": 9,
+   "expanded": 13,
+   "ms": 14.166
+  },
+  "pair": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 16.688
+  },
+  "hybrid": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 29.136
+  }
+ },
+ {
+  "seed": 5107,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 19,
+   "ms": 2.622
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 20.906
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 13,
+   "ms": 21.611
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 40.625
+  }
+ },
+ {
+  "seed": 5108,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 19,
+   "ms": 1.094
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 19,
+   "ms": 14.727
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 18,
+   "ms": 26.656
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 18,
+   "ms": 44.233
+  }
+ },
+ {
+  "seed": 5109,
+  "optimal": 10,
+  "baseline": {
+   "pushes": 10,
+   "expanded": 13,
+   "ms": 1.403
+  },
+  "neural": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 8.008
+  },
+  "pair": {
+   "pushes": 10,
+   "expanded": 11,
+   "ms": 16.343
+  },
+  "hybrid": {
+   "pushes": 10,
+   "expanded": 11,
+   "ms": 23.026
+  }
+ },
+ {
+  "seed": 5110,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 17,
+   "ms": 2.442
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 19.542
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 17,
+   "ms": 37.376
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 39.251
+  }
+ },
+ {
+  "seed": 5111,
+  "optimal": 17,
+  "baseline": {
+   "pushes": 17,
+   "expanded": 23,
+   "ms": 1.488
+  },
+  "neural": {
+   "pushes": 17,
+   "expanded": 36,
+   "ms": 23.39
+  },
+  "pair": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 26.909
+  },
+  "hybrid": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 29.737
+  }
+ },
+ {
+  "seed": 5112,
+  "optimal": 9,
+  "baseline": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 0.49
+  },
+  "neural": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 6.497
+  },
+  "pair": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 6.486
+  },
+  "hybrid": {
+   "pushes": 9,
+   "expanded": 9,
+   "ms": 12.004
+  }
+ },
+ {
+  "seed": 5113,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 18,
+   "ms": 1.326
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 12.318
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 29.69
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 41.429
+  }
+ },
+ {
+  "seed": 5114,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 1.212
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 17,
+   "ms": 11.08
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 33.924
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 31.84
+  }
+ },
+ {
+  "seed": 5115,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 1.183
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 14.613
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 20.997
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 27.8
+  }
+ },
+ {
+  "seed": 5116,
+  "optimal": 11,
+  "baseline": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 1.028
+  },
+  "neural": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 6.863
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 10.833
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 15.554
+  }
+ },
+ {
+  "seed": 5117,
+  "optimal": 24,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 3.172
+  },
+  "neural": {
+   "pushes": 24,
+   "expanded": 25,
+   "ms": 18.954
+  },
+  "pair": {
+   "pushes": 24,
+   "expanded": 24,
+   "ms": 34.504
+  },
+  "hybrid": {
+   "pushes": 24,
+   "expanded": 24,
+   "ms": 62.8
+  }
+ },
+ {
+  "seed": 5118,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 21,
+   "ms": 1.144
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 19,
+   "ms": 11.342
+  },
+  "pair": {
+   "pushes": 18,
+   "expanded": 18,
+   "ms": 15.64
+  },
+  "hybrid": {
+   "pushes": 18,
+   "expanded": 18,
+   "ms": 27.957
+  }
+ },
+ {
+  "seed": 5119,
+  "optimal": 16,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.768
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 15.558
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 18,
+   "ms": 27.82
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 18,
+   "ms": 42.787
+  }
+ },
+ {
+  "seed": 5120,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 1.728
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 17,
+   "ms": 17.546
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 44.028
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 18,
+   "ms": 60.854
+  }
+ },
+ {
+  "seed": 5121,
+  "optimal": 10,
+  "baseline": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 0.724
+  },
+  "neural": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 7.82
+  },
+  "pair": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 11.121
+  },
+  "hybrid": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 18.347
+  }
+ },
+ {
+  "seed": 5122,
+  "optimal": 6,
+  "baseline": {
+   "pushes": 6,
+   "expanded": 6,
+   "ms": 0.424
+  },
+  "neural": {
+   "pushes": 6,
+   "expanded": 6,
+   "ms": 4.903
+  },
+  "pair": {
+   "pushes": 6,
+   "expanded": 6,
+   "ms": 3.29
+  },
+  "hybrid": {
+   "pushes": 6,
+   "expanded": 6,
+   "ms": 8.152
+  }
+ },
+ {
+  "seed": 5123,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 1.427
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 14.02
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 19.947
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 32.497
+  }
+ },
+ {
+  "seed": 5124,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 33,
+   "ms": 2.475
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 19.012
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 17,
+   "ms": 39.097
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 54.795
+  }
+ },
+ {
+  "seed": 5125,
+  "optimal": 11,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.333
+  },
+  "neural": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 12.774
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 16,
+   "ms": 33.194
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 13,
+   "ms": 45.665
+  }
+ },
+ {
+  "seed": 5126,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 13,
+   "ms": 1.219
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 17,
+   "ms": 18.675
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 21.6
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 35.531
+  }
+ },
+ {
+  "seed": 5127,
+  "optimal": 14,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 32,
+   "ms": 2.318
+  },
+  "neural": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 21.693
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 28.646
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 48.645
+  }
+ },
+ {
+  "seed": 5128,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 29,
+   "ms": 1.01
+  },
+  "neural": {
+   "pushes": 20,
+   "expanded": 35,
+   "ms": 15.137
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 8.407
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 15.526
+  }
+ },
+ {
+  "seed": 5129,
+  "optimal": 18,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 3.198
+  },
+  "neural": {
+   "pushes": 20,
+   "expanded": 26,
+   "ms": 22.264
+  },
+  "pair": {
+   "pushes": 18,
+   "expanded": 19,
+   "ms": 39.786
+  },
+  "hybrid": {
+   "pushes": 18,
+   "expanded": 19,
+   "ms": 63.294
+  }
+ },
+ {
+  "seed": 5130,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 14,
+   "ms": 1.723
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 11.473
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 26.956
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 37.287
+  }
+ },
+ {
+  "seed": 5131,
+  "optimal": 15,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.469
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 14.919
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 16,
+   "ms": 34.708
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 47.874
+  }
+ },
+ {
+  "seed": 5132,
+  "optimal": 8,
+  "baseline": {
+   "pushes": 8,
+   "expanded": 8,
+   "ms": 0.458
+  },
+  "neural": {
+   "pushes": 8,
+   "expanded": 8,
+   "ms": 4.668
+  },
+  "pair": {
+   "pushes": 8,
+   "expanded": 8,
+   "ms": 4.638
+  },
+  "hybrid": {
+   "pushes": 8,
+   "expanded": 8,
+   "ms": 9.087
+  }
+ },
+ {
+  "seed": 5133,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 26,
+   "ms": 1.691
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 13.668
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 20.865
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 36.15
+  }
+ },
+ {
+  "seed": 5134,
+  "optimal": 14,
+  "baseline": {
+   "pushes": 14,
+   "expanded": 24,
+   "ms": 1.437
+  },
+  "neural": {
+   "pushes": 18,
+   "expanded": 21,
+   "ms": 16.431
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 15,
+   "ms": 16.364
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 26.26
+  }
+ },
+ {
+  "seed": 5135,
+  "optimal": 17,
+  "baseline": {
+   "pushes": 17,
+   "expanded": 18,
+   "ms": 1.359
+  },
+  "neural": {
+   "pushes": 17,
+   "expanded": 18,
+   "ms": 17.734
+  },
+  "pair": {
+   "pushes": 17,
+   "expanded": 18,
+   "ms": 38.366
+  },
+  "hybrid": {
+   "pushes": 17,
+   "expanded": 18,
+   "ms": 55.455
+  }
+ },
+ {
+  "seed": 5136,
+  "optimal": 13,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 1.517
+  },
+  "neural": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 33.705
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 18.719
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 30.297
+  }
+ },
+ {
+  "seed": 5137,
+  "optimal": 14,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 1.528
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 38,
+   "ms": 22.121
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 13.707
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 34.62
+  }
+ },
+ {
+  "seed": 5138,
+  "optimal": 14,
+  "baseline": {
+   "pushes": 14,
+   "expanded": 18,
+   "ms": 1.342
+  },
+  "neural": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 14.206
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 17,
+   "ms": 32.622
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 16,
+   "ms": 47.278
+  }
+ },
+ {
+  "seed": 5139,
+  "optimal": 19,
+  "baseline": {
+   "pushes": 19,
+   "expanded": 33,
+   "ms": 3.609
+  },
+  "neural": {
+   "pushes": 19,
+   "expanded": 19,
+   "ms": 19.724
+  },
+  "pair": {
+   "pushes": 19,
+   "expanded": 21,
+   "ms": 29.409
+  },
+  "hybrid": {
+   "pushes": 19,
+   "expanded": 19,
+   "ms": 46.869
+  }
+ },
+ {
+  "seed": 5140,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 17,
+   "expanded": 37,
+   "ms": 3.263
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 18.385
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 28.351
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 44.798
+  }
+ },
+ {
+  "seed": 5141,
+  "optimal": 14,
+  "baseline": {
+   "pushes": 14,
+   "expanded": 38,
+   "ms": 3.672
+  },
+  "neural": {
+   "pushes": 14,
+   "expanded": 17,
+   "ms": 14.041
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 25.664
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 35.136
+  }
+ },
+ {
+  "seed": 5142,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 33,
+   "ms": 2.548
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 11.681
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 20.953
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 33.438
+  }
+ },
+ {
+  "seed": 5143,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 26,
+   "ms": 1.456
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 22,
+   "ms": 10.918
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 18,
+   "ms": 33.195
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 18,
+   "ms": 40.731
+  }
+ },
+ {
+  "seed": 5144,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 23,
+   "ms": 1.975
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 13.605
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 30.4
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 42.89
+  }
+ },
+ {
+  "seed": 5145,
+  "optimal": 10,
+  "baseline": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 1.064
+  },
+  "neural": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 15.719
+  },
+  "pair": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 15.814
+  },
+  "hybrid": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 28.822
+  }
+ },
+ {
+  "seed": 5146,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 35,
+   "ms": 3.65
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 18.587
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 17,
+   "ms": 24.439
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 39.603
+  }
+ },
+ {
+  "seed": 5147,
+  "optimal": 11,
+  "baseline": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 1.271
+  },
+  "neural": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 9.848
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 17.716
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 25.842
+  }
+ },
+ {
+  "seed": 5148,
+  "optimal": 16,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.66
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 25,
+   "ms": 22.272
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 30.119
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 51.31
+  }
+ },
+ {
+  "seed": 5149,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 1.294
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 17.965
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 51.012
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 41.637
+  }
+ },
+ {
+  "seed": 5150,
+  "optimal": 10,
+  "baseline": {
+   "pushes": 10,
+   "expanded": 11,
+   "ms": 1.15
+  },
+  "neural": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 10.483
+  },
+  "pair": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 10.684
+  },
+  "hybrid": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 19.731
+  }
+ },
+ {
+  "seed": 5151,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 0.936
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 10.385
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 9.941
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 19.908
+  }
+ },
+ {
+  "seed": 5152,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 20,
+   "ms": 1.682
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 17,
+   "ms": 15.388
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 29.808
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 46.121
+  }
+ },
+ {
+  "seed": 5153,
+  "optimal": 17,
+  "baseline": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 1.556
+  },
+  "neural": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 22.782
+  },
+  "pair": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 37.061
+  },
+  "hybrid": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 60.143
+  }
+ },
+ {
+  "seed": 5154,
+  "optimal": 10,
+  "baseline": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 0.822
+  },
+  "neural": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 10.048
+  },
+  "pair": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 9.273
+  },
+  "hybrid": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 17.758
+  }
+ },
+ {
+  "seed": 5155,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 0.856
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 37,
+   "ms": 23.76
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 17.037
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 25.776
+  }
+ },
+ {
+  "seed": 5156,
+  "optimal": 12,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 1.515
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 23,
+   "ms": 11.554
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 9.295
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 20.241
+  }
+ },
+ {
+  "seed": 5157,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 1.239
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 16.591
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 25.924
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 43.027
+  }
+ },
+ {
+  "seed": 5158,
+  "optimal": 14,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 3.251
+  },
+  "neural": {
+   "pushes": 14,
+   "expanded": 15,
+   "ms": 22.178
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 28.476
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 38.947
+  }
+ },
+ {
+  "seed": 5159,
+  "optimal": 5,
+  "baseline": {
+   "pushes": 5,
+   "expanded": 5,
+   "ms": 0.497
+  },
+  "neural": {
+   "pushes": 5,
+   "expanded": 5,
+   "ms": 4.474
+  },
+  "pair": {
+   "pushes": 5,
+   "expanded": 5,
+   "ms": 18.08
+  },
+  "hybrid": {
+   "pushes": 5,
+   "expanded": 5,
+   "ms": 21.626
+  }
+ },
+ {
+  "seed": 5160,
+  "optimal": 11,
+  "baseline": {
+   "pushes": 11,
+   "expanded": 12,
+   "ms": 1.427
+  },
+  "neural": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 11.062
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 13.922
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 24.077
+  }
+ },
+ {
+  "seed": 5161,
+  "optimal": 11,
+  "baseline": {
+   "pushes": 11,
+   "expanded": 14,
+   "ms": 0.943
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 31,
+   "ms": 15.865
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 8.918
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 17.329
+  }
+ },
+ {
+  "seed": 5162,
+  "optimal": 18,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 1.973
+  },
+  "neural": {
+   "pushes": 18,
+   "expanded": 19,
+   "ms": 18.171
+  },
+  "pair": {
+   "pushes": 18,
+   "expanded": 18,
+   "ms": 27.396
+  },
+  "hybrid": {
+   "pushes": 18,
+   "expanded": 18,
+   "ms": 42.924
+  }
+ },
+ {
+  "seed": 5163,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 1.104
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 13.16
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 20.793
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 35.157
+  }
+ },
+ {
+  "seed": 5164,
+  "optimal": 17,
+  "baseline": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 0.9
+  },
+  "neural": {
+   "pushes": 19,
+   "expanded": 23,
+   "ms": 15.171
+  },
+  "pair": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 25.111
+  },
+  "hybrid": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 38.295
+  }
+ },
+ {
+  "seed": 5165,
+  "optimal": 17,
+  "baseline": {
+   "pushes": 17,
+   "expanded": 40,
+   "ms": 3.878
+  },
+  "neural": {
+   "pushes": 17,
+   "expanded": 21,
+   "ms": 23.002
+  },
+  "pair": {
+   "pushes": 17,
+   "expanded": 18,
+   "ms": 35.713
+  },
+  "hybrid": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 55.312
+  }
+ },
+ {
+  "seed": 5166,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 1.31
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 15.291
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 27.637
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 43.261
+  }
+ },
+ {
+  "seed": 5167,
+  "optimal": 14,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 17,
+   "ms": 1.165
+  },
+  "neural": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 14.696
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 20.403
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 35.524
+  }
+ },
+ {
+  "seed": 5168,
+  "optimal": 14,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 1.929
+  },
+  "neural": {
+   "pushes": 14,
+   "expanded": 24,
+   "ms": 19.537
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 20.376
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 33.222
+  }
+ },
+ {
+  "seed": 5169,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 17,
+   "expanded": 17,
+   "ms": 1.693
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 17.172
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 28.674
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 44.822
+  }
+ },
+ {
+  "seed": 5170,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 1.15
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 13.579
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 21.816
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 34.895
+  }
+ },
+ {
+  "seed": 5171,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 12,
+   "expanded": 14,
+   "ms": 1.241
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 14,
+   "ms": 15.089
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 18.505
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 30.619
+  }
+ },
+ {
+  "seed": 5172,
+  "optimal": 11,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 1.517
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 22,
+   "ms": 12.298
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 16,
+   "ms": 10.5
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 17.369
+  }
+ },
+ {
+  "seed": 5173,
+  "optimal": 11,
+  "baseline": {
+   "pushes": 11,
+   "expanded": 12,
+   "ms": 0.936
+  },
+  "neural": {
+   "pushes": 11,
+   "expanded": 18,
+   "ms": 14.703
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 26.746
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 37.061
+  }
+ },
+ {
+  "seed": 5174,
+  "optimal": 24,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 1.379
+  },
+  "neural": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 20.312
+  },
+  "pair": {
+   "pushes": 26,
+   "expanded": 36,
+   "ms": 18.652
+  },
+  "hybrid": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 36.649
+  }
+ },
+ {
+  "seed": 5175,
+  "optimal": 11,
+  "baseline": {
+   "pushes": 11,
+   "expanded": 13,
+   "ms": 1.004
+  },
+  "neural": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 9.592
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 9.879
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 18.095
+  }
+ },
+ {
+  "seed": 5176,
+  "optimal": 12,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.458
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 22,
+   "ms": 10.484
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 35,
+   "ms": 12.759
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 14.655
+  }
+ },
+ {
+  "seed": 5177,
+  "optimal": 14,
+  "baseline": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 1.701
+  },
+  "neural": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 18.784
+  },
+  "pair": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 37.057
+  },
+  "hybrid": {
+   "pushes": 14,
+   "expanded": 14,
+   "ms": 54.056
+  }
+ },
+ {
+  "seed": 5178,
+  "optimal": 15,
+  "baseline": {
+   "pushes": 15,
+   "expanded": 19,
+   "ms": 1.015
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 20,
+   "ms": 12.586
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 13.714
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 22.505
+  }
+ },
+ {
+  "seed": 5179,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 17,
+   "ms": 1.543
+  },
+  "neural": {
+   "pushes": 16,
+   "expanded": 18,
+   "ms": 18.877
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 17,
+   "ms": 28.914
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 17,
+   "ms": 48.488
+  }
+ },
+ {
+  "seed": 5180,
+  "optimal": 19,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.002
+  },
+  "neural": {
+   "pushes": 19,
+   "expanded": 20,
+   "ms": 17.63
+  },
+  "pair": {
+   "pushes": 19,
+   "expanded": 22,
+   "ms": 20.691
+  },
+  "hybrid": {
+   "pushes": 19,
+   "expanded": 19,
+   "ms": 38.338
+  }
+ },
+ {
+  "seed": 5181,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 16,
+   "expanded": 17,
+   "ms": 2.653
+  },
+  "neural": {
+   "pushes": 18,
+   "expanded": 19,
+   "ms": 16.675
+  },
+  "pair": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 24.3
+  },
+  "hybrid": {
+   "pushes": 16,
+   "expanded": 16,
+   "ms": 38.247
+  }
+ },
+ {
+  "seed": 5182,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 1.781
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 18.245
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 39.122
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 56.507
+  }
+ },
+ {
+  "seed": 5183,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 1.24
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 14.053
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 12.457
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 25.616
+  }
+ },
+ {
+  "seed": 5184,
+  "optimal": 15,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.605
+  },
+  "neural": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 18.549
+  },
+  "pair": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 31.866
+  },
+  "hybrid": {
+   "pushes": 15,
+   "expanded": 15,
+   "ms": 49.651
+  }
+ },
+ {
+  "seed": 5185,
+  "optimal": 11,
+  "baseline": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 0.895
+  },
+  "neural": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 9.776
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 20.338
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 29.55
+  }
+ },
+ {
+  "seed": 5186,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 13,
+   "expanded": 23,
+   "ms": 1.334
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 7.824
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 14,
+   "ms": 33.347
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 39.302
+  }
+ },
+ {
+  "seed": 5187,
+  "optimal": 6,
+  "baseline": {
+   "pushes": 6,
+   "expanded": 6,
+   "ms": 0.383
+  },
+  "neural": {
+   "pushes": 6,
+   "expanded": 6,
+   "ms": 2.355
+  },
+  "pair": {
+   "pushes": 6,
+   "expanded": 6,
+   "ms": 3.068
+  },
+  "hybrid": {
+   "pushes": 6,
+   "expanded": 6,
+   "ms": 5.124
+  }
+ },
+ {
+  "seed": 5188,
+  "optimal": 6,
+  "baseline": {
+   "pushes": 6,
+   "expanded": 6,
+   "ms": 0.419
+  },
+  "neural": {
+   "pushes": 6,
+   "expanded": 6,
+   "ms": 4.582
+  },
+  "pair": {
+   "pushes": 6,
+   "expanded": 6,
+   "ms": 5.728
+  },
+  "hybrid": {
+   "pushes": 6,
+   "expanded": 6,
+   "ms": 10.119
+  }
+ },
+ {
+  "seed": 5189,
+  "optimal": 16,
+  "baseline": {
+   "pushes": 18,
+   "expanded": 29,
+   "ms": 2.409
+  },
+  "neural": {
+   "pushes": 18,
+   "expanded": 29,
+   "ms": 21.908
+  },
+  "pair": {
+   "pushes": 20,
+   "expanded": 31,
+   "ms": 21.329
+  },
+  "hybrid": {
+   "pushes": 18,
+   "expanded": 19,
+   "ms": 34.953
+  }
+ },
+ {
+  "seed": 5190,
+  "optimal": 20,
+  "baseline": {
+   "pushes": 20,
+   "expanded": 35,
+   "ms": 2.738
+  },
+  "neural": {
+   "pushes": 22,
+   "expanded": 28,
+   "ms": 19.151
+  },
+  "pair": {
+   "pushes": 20,
+   "expanded": 21,
+   "ms": 30.295
+  },
+  "hybrid": {
+   "pushes": 20,
+   "expanded": 21,
+   "ms": 56.037
+  }
+ },
+ {
+  "seed": 5191,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 13,
+   "expanded": 30,
+   "ms": 2.001
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 12.146
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 14,
+   "ms": 11.287
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 13,
+   "ms": 22.147
+  }
+ },
+ {
+  "seed": 5192,
+  "optimal": 12,
+  "baseline": {
+   "pushes": 14,
+   "expanded": 22,
+   "ms": 1.727
+  },
+  "neural": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 14.36
+  },
+  "pair": {
+   "pushes": 12,
+   "expanded": 13,
+   "ms": 33.287
+  },
+  "hybrid": {
+   "pushes": 12,
+   "expanded": 12,
+   "ms": 48.327
+  }
+ },
+ {
+  "seed": 5193,
+  "optimal": 10,
+  "baseline": {
+   "pushes": 10,
+   "expanded": 12,
+   "ms": 0.982
+  },
+  "neural": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 12.717
+  },
+  "pair": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 10.191
+  },
+  "hybrid": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 23.008
+  }
+ },
+ {
+  "seed": 5194,
+  "optimal": 17,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.884
+  },
+  "neural": {
+   "pushes": 17,
+   "expanded": 27,
+   "ms": 20.889
+  },
+  "pair": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 43.46
+  },
+  "hybrid": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 58.613
+  }
+ },
+ {
+  "seed": 5195,
+  "optimal": 11,
+  "baseline": {
+   "pushes": 11,
+   "expanded": 17,
+   "ms": 1.953
+  },
+  "neural": {
+   "pushes": 11,
+   "expanded": 18,
+   "ms": 19.213
+  },
+  "pair": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 19.049
+  },
+  "hybrid": {
+   "pushes": 11,
+   "expanded": 11,
+   "ms": 31.805
+  }
+ },
+ {
+  "seed": 5196,
+  "optimal": 19,
+  "baseline": {
+   "pushes": null,
+   "expanded": 40,
+   "ms": 2.332
+  },
+  "neural": {
+   "pushes": 19,
+   "expanded": 21,
+   "ms": 17.487
+  },
+  "pair": {
+   "pushes": 21,
+   "expanded": 24,
+   "ms": 29.996
+  },
+  "hybrid": {
+   "pushes": 19,
+   "expanded": 19,
+   "ms": 45.41
+  }
+ },
+ {
+  "seed": 5197,
+  "optimal": 10,
+  "baseline": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 0.959
+  },
+  "neural": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 8.537
+  },
+  "pair": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 12.364
+  },
+  "hybrid": {
+   "pushes": 10,
+   "expanded": 10,
+   "ms": 28.587
+  }
+ },
+ {
+  "seed": 5198,
+  "optimal": 21,
+  "baseline": {
+   "pushes": 23,
+   "expanded": 28,
+   "ms": 2.06
+  },
+  "neural": {
+   "pushes": 21,
+   "expanded": 28,
+   "ms": 21.286
+  },
+  "pair": {
+   "pushes": 21,
+   "expanded": 23,
+   "ms": 28.101
+  },
+  "hybrid": {
+   "pushes": 21,
+   "expanded": 21,
+   "ms": 35.202
+  }
+ },
+ {
+  "seed": 5199,
+  "optimal": 13,
+  "baseline": {
+   "pushes": 13,
+   "expanded": 16,
+   "ms": 0.795
+  },
+  "neural": {
+   "pushes": 13,
+   "expanded": 15,
+   "ms": 12.038
+  },
+  "pair": {
+   "pushes": 13,
+   "expanded": 15,
+   "ms": 23.244
+  },
+  "hybrid": {
+   "pushes": 13,
+   "expanded": 15,
+   "ms": 37.18
+  }
+ }
+]

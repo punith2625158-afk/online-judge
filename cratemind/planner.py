@@ -136,3 +136,29 @@ def solve(board, initial, rank=None, budget=80, trace=None):
         for score, child in zip(scores, children):
             heappush(queue, (round(float(score), 10), next(serial), child))
     return None, expanded
+
+
+class PairGuide:
+    """Combine disjoint two-crate and single-crate relaxations with an optional neural tie break."""
+
+    def __init__(self, board, network=None):
+        self.network = network
+        self.tables = []
+        for goal, single in zip(board.goals, board.cost):
+            pair = Board(board.floor, tuple(g for g in board.goals if g != goal))
+            self.tables.append((pair.oracle(), single))
+
+    def bound(self, board, state):
+        boxes, player = state
+        strongest = 0
+        for single in boxes:
+            key = board.state(set(boxes)-{single}, player)
+            best = min(table.get(key, INF) + dist.get(single, INF)
+                       for table, dist in self.tables)
+            strongest = max(strongest, best)
+        return strongest
+
+    def __call__(self, board, children):
+        estimates = self.network(board, children) if self.network else [0]*len(children)
+        return [self.bound(board, child) + 0.25*min(3, max(0, v-board.match(child[0])))
+                for child, v in zip(children, estimates)]

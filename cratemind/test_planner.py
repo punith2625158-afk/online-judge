@@ -55,7 +55,9 @@ class Audit(unittest.TestCase):
 
     def test_replay(self):
         for r in self.rows:
-            for strategy in ['baseline', 'neural']:
+            for strategy in ("baseline", "neural", "pair", "hybrid"):
+                if strategy not in r:
+                    continue
                 path = r[strategy]['path']
                 if path is None:
                     continue
@@ -80,16 +82,17 @@ class Audit(unittest.TestCase):
 
     def test_budget_replays(self):
         from lab import BUDGETS, cutoff
-        from planner import solve
+        from planner import PairGuide, solve
         from api.solve import rank
         rows = json.loads((ROOT/'lab.json').read_text())
         self.assertEqual([r['seed'] for r in rows], list(TEST))
         for row, original in zip(rows, self.rows):
             board = layout(row['seed'])
             initial = (tuple(row['boxes']), row['player'])
-            for name, scorer in [('baseline', None), ('neural', rank)]:
+            for name, scorer in [("baseline", None), ("neural", rank), ("pair", PairGuide(board)), ("hybrid", PairGuide(board, rank))]:
                 data = row[name]
-                self.assertEqual(cutoff(data, 40), original[name])
+                if name in original:
+                    self.assertEqual(cutoff(data, 40), original[name])
                 for budget in BUDGETS:
                     trace = []
                     path, count = solve(board, initial, scorer, budget, trace)
@@ -98,3 +101,13 @@ class Audit(unittest.TestCase):
                     self.assertEqual(data['trace'][:budget], list(map(list, trace)))
         self.rows = rows
         self.test_replay()
+
+    def test_pair_bound(self):
+        from planner import PairGuide
+        for seed in range(1000, 1010):
+            board = layout(seed)
+            guide = PairGuide(board)
+            for state, optimum in board.oracle().items():
+                bound = guide.bound(board, state)
+                self.assertLessEqual(bound, optimum)
+                self.assertGreaterEqual(bound, board.match(state[0]))

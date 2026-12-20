@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from planner import layout, solve
+from planner import PairGuide, layout, solve
 
 MODEL = json.loads((Path(__file__).resolve().parents[1] / 'model.json').read_text())
 LAYERS = [(list(zip(*w)), b) for w, b in zip(MODEL['weights'], MODEL['biases'])]
@@ -29,7 +29,10 @@ def run(seed, budget=40, record=False):
     state = max(oracle, key=oracle.get)
     data = dict(seed=seed, floor=sorted(board.floor), goals=board.goals,
                 boxes=state[0], player=state[1], optimal=oracle[state])
-    for name, scorer in [('baseline', None), ('neural', rank)]:
+    planners = [("baseline", None), ("neural", rank)]
+    if record:
+        planners.extend([("pair", PairGuide(board)), ("hybrid", PairGuide(board, rank))])
+    for name, scorer in planners:
         trace = [] if record else None
         path, expanded = solve(board, state, scorer, budget, trace)
         data[name] = dict(path=path, expanded=expanded)
